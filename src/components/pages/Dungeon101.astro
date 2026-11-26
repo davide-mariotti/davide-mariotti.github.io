@@ -12,20 +12,21 @@ const token = (name: string) => `/assets/img/dungeon101/${name}.webp`;
 
 const c = {
   en: {
-    description: 'Dungeon101 is a turn-based roguelite you play in the browser: nine procedural floors, three bosses, permadeath and a sanctuary that keeps your progress. Free, nothing to install, open source.',
+    description: 'Dungeon101 is a turn-based roguelite you play in the browser: twenty-seven procedural floors in nine acts, nine bosses, six heroes, permadeath and a sanctuary that keeps your progress. Free, nothing to install, open source.',
     kicker: 'Browser game · open source · free',
-    tagline: ['Nine floors. Three tyrants.', 'One torch.'],
+    tagline: ['Twenty-seven floors. Nine tyrants.', 'One torch.'],
     play: 'Play now',
     source: 'Source code',
     meta: 'Desktop and phone · nothing to install · free, MIT license · English and Italian',
-    shotAlt: 'The mage throws a firebolt at a goblin archer in the Fungal Caves, lit by her torch, glowing mushrooms and a shallow pool',
+    shotAlt: 'The mage throws a firebolt at a drowned sailor in the Drowned Cathedral, with a frost wisp and an elite tide priest close behind',
+    numbers: [['27', 'floors'], ['9', 'bosses'], ['6', 'heroes'], ['600', 'talents'], ['50', 'upgrades'], ['15', 'relics']],
     does: 'What it does', doesnt: "What it doesn't",
     doesList: [
-      'Nine floors in three acts, the Crypt, the Fungal Caves and the Abyss, generated anew every run.',
-      'Turn-based fights on a grid: d20 rolls against armor, critical hits, elites with a purple aura.',
-      'Three heroes with three skills each, and a talent tree with three branches per hero.',
-      'Three bosses whose worst attacks glow on the floor one turn before they land.',
-      'Permadeath, then the Sanctuary: the embers you earn by dying buy permanent upgrades, and bosses leave relics.',
+      'Twenty-seven floors in nine acts, from the Crypt to the Last Door, generated anew every run.',
+      'Turn-based fights on a grid: d20 rolls against armor, critical hits that come earlier as you level, elites with a purple aura.',
+      'Six heroes with three skills each, paid in mana, and five talent branches per hero.',
+      'Nine bosses whose worst attacks glow on the floor one turn before they land.',
+      'Permadeath, then the Sanctuary: the embers you earn by dying buy fifty permanent upgrades, and bosses leave relics that level up.',
       'Saves after every turn. Keyboard or touch, English or Italian.',
     ],
     doesntList: [
@@ -34,55 +35,79 @@ const c = {
       'Publish your name or email. The Hall of Fame shows the name you give your hero.',
       'Sell anything. Embers are earned by dying, the only currency the dungeon accepts.',
       'Need a download, an engine or a plugin. It is a web page and a canvas.',
-      'Go easy on you. The bot that tests it wins about one run in three.',
+      'Go easy on you. It is made to be played again and again: the deep floors are for heroes with a full Sanctuary behind them.',
     ],
-    heroKicker: 'Three heroes',
+    heroKicker: 'Six heroes',
     heroTitle: ['Pick a hero,', 'then pick a fight.'],
-    heroLead: 'Each hero starts with one skill and learns the other two from the talent tree. Every level is a talent point, and some health back.',
+    heroLead: 'Each hero starts with one skill and learns the other two from the talent tree. Skills cost mana, which comes back a little every turn. Every level is a talent point, and some health back.',
     heroes: [
       { art: 'hero-warrior', color: '#f0a03c', name: 'Warrior', blurb: 'Heavy armor, a long sword and no plan B.', skills: ['Cleave', 'Shield Bash', 'Charge'] },
       { art: 'hero-mage', color: '#5cc8ff', name: 'Mage', blurb: 'Fragile, far away and very much on fire.', skills: ['Firebolt', 'Frost Nova', 'Blink'] },
       { art: 'hero-rogue', color: '#5ee08a', name: 'Rogue', blurb: 'Strikes first, strikes twice, is gone before the third.', skills: ['Shadowstep', 'Poison Blade', 'Smoke Bomb'] },
+      { art: 'hero-cleric', color: '#ffd76b', name: 'Cleric', blurb: 'Keeps the party breathing, mostly itself.', skills: ['Smite', 'Mending', 'Sanctuary'] },
+      { art: 'hero-paladin', color: '#e8e2c8', name: 'Paladin', blurb: 'Slow, loud, and very hard to move.', skills: ['Aegis', 'Hammerfall', 'Consecrate'] },
+      { art: 'hero-hunter', color: '#8fd14f', name: 'Hunter', blurb: 'Shoots from three rooms away and lets the wolf do the talking.', skills: ['Volley', 'Snare', 'Call the Beast'] },
     ],
     fightKicker: 'Turn by turn',
     fightTitle: ['You move,', 'everything moves.'],
-    fightLead: 'Every attack is a d20 plus your bonus against the enemy\'s armor. A natural 20 doubles the damage; the Rogue crits earlier and, with Assassin, triples it. Enemies notice you when you see them, archers keep their distance, rats come in packs and slimes split in two.',
-    cryptAlt: 'The warrior surrounded by skeletons, a ghoul and plague rats in the Crypt, with damage numbers and misses in the air',
-    actKicker: 'Three acts',
-    actTitle: ['Nine floors,', 'three ways to build a dungeon.'],
-    actLead: 'Every floor is generated when you reach it, checked so that every tile can be reached, and the stairs go to the farthest point. The look changes with the act, and so does the generator.',
-    abyssAlt: 'The rogue lands a 60-damage critical next to a lava pool in the Abyss',
+    fightLead: 'Every attack is a d20 plus your bonus against the enemy\'s armor. A natural 20 doubles the damage, and every five levels the critical comes one point earlier. Enemies notice you when you see them, archers keep their distance, rats come in packs and slimes split in two. Arrows and spells stop at walls and at the first body in the way, theirs and yours.',
+    cryptAlt: 'The warrior surrounded by skeletons, a ghoul and plague rats in the Crypt, with damage numbers and a miss in the air',
+    talKicker: 'Talents',
+    talTitle: ['Five branches,', 'two choices a level.'],
+    talLead: 'Every hero has five talent branches of ten levels, and every level offers two talents: take one and the other closes for good. You open one branch at the start and a second at level 10, so a run is one tree taken all the way or two taken halfway.',
+    talAlt: 'The hunter\'s talent tree: the Beast and Arrow branches open, Blood Bond about to be learned',
+    lootKicker: 'Loot',
+    lootTitle: ['Four rarities,', 'one arrow.'],
+    lootLead: 'Weapons, armor and trinkets in four rarities, sixteen kinds of potion and scroll that stack in the bag, chests, fountains and, on some floors, a merchant. The bag puts what you found next to what you wear, row by row: the difference is a number with an arrow.',
+    lootAlt: 'The inventory compares a legendary sword with the one equipped: more damage, more to hit, marked Better',
+    actKicker: 'Nine acts',
+    actTitle: ['Twenty-seven floors,', 'three ways to build a dungeon.'],
+    actLead: 'Every floor is generated when you reach it, checked so that every tile can be reached, and the stairs go to the farthest point. Rooms and corridors, caves grown like cells, halls around lava: the look and the monsters change with every act.',
+    forgeAlt: 'The paladin brings his hammer down on a cinder hound in the Cinder Forge, with a magma slime and an elite ash wraith next to him',
     acts: [
       { t: 'The Crypt', f: 'Floors 1-3', d: 'Rooms and corridors with pillars and torches on the walls. Rats, skeletons, ghouls, cultists.' },
       { t: 'The Fungal Caves', f: 'Floors 4-6', d: 'Grown with cellular automata: no straight walls, shallow pools, glowing mushrooms. Bats, goblin archers, spiders, slimes.' },
       { t: 'The Abyss', f: 'Floors 7-9', d: 'Large rooms around lava pools that light up the dark. Imps, wraiths, obsidian golems.' },
+      { t: 'The Cinder Forge', f: 'Floors 10-12', d: 'The lava again, hotter. Cinder hounds that run two steps a turn, magma slimes, ash wraiths, forge golems.' },
+      { t: 'The Drowned Cathedral', f: 'Floors 13-15', d: 'Flooded naves grown like the caves. Drowned sailors, frost wisps, tide priests, pale golems.' },
+      { t: 'The Empty Throne', f: 'Floors 16-18', d: 'Halls and corridors again, kept by what the Abyss left behind: imps, wraiths, golems, frost wisps.' },
+      { t: 'The Black Cistern', f: 'Floors 19-21', d: 'Black water and the ones who drowned in it: sailors, tide priests, pale golems, ash wraiths.' },
+      { t: 'The Ashen Kiln', f: 'Floors 22-24', d: 'The last fire before the end. Hounds, forge golems, magma slimes, imps.' },
+      { t: 'The Last Door', f: 'Floors 25-27', d: 'Where the stairs stop. Wraiths, wisps, forge and pale golems, and the one who keeps the door.' },
     ],
     bossKicker: 'Bosses',
-    bossTitle: ['Three tyrants,', 'one rule: watch the floor.'],
-    bossLead: 'Every third floor the stairs stay sealed until the guardian falls. Their worst attacks are announced: the tiles glow one turn before, so a careful hero never takes them. Kill one for the first time and its relic is yours for good.',
+    bossTitle: ['Nine tyrants,', 'one rule: watch the floor.'],
+    bossLead: 'Every third floor the stairs stay sealed until the guardian falls. Their worst attacks are announced: the tiles glow one turn before, so a careful hero steps out of the way. At half health they hit harder. Kill one and its relic is yours, for this run and the next ones.',
     bosses: [
-      { art: 'boss-bone-king', name: 'The Bone King', d: 'Raises skeletons and drives bone spikes around you. Hits harder at half health.' },
+      { art: 'boss-bone-king', name: 'The Bone King', d: 'Raises skeletons and drives bone spikes around you.' },
       { art: 'boss-broodmother', name: 'The Broodmother', d: 'Calls spiderlings, pins you with webs and, at half health, rains acid.' },
-      { art: 'boss-lich', name: 'The Ashen Lich', d: 'Teleports away when you get close, throws bolts and sets three by three tiles on fire.' },
+      { art: 'boss-lich', name: 'The Ashen Lich', d: 'Teleports away when you get close, throws bolts and sets the floor on fire.' },
+      { art: 'boss-chain-lord', name: 'The Chain Lord', d: 'Slams the anvil: rings of fire, embers that walk, and up close he sets you alight.' },
+      { art: 'boss-frost-queen', name: 'The Frost Queen', d: 'Freezes the ground under you, slips away when you close in, calls the drowned.' },
+      { art: 'boss-first-king', name: 'The First King', d: 'Everything the five before him did, at once: knights, spikes, a blow that stuns.' },
+      { art: 'boss-drowned-drake', name: 'The Drowned Drake', d: 'Breathes frost down a straight line, sinks when you reach it and surfaces elsewhere.' },
+      { art: 'boss-ash-wyrm', name: 'The Ash Wyrm', d: 'Beats its wings and ash rains around you, while hounds and cinders hunt you down.' },
+      { art: 'boss-last-warden', name: 'The Last Warden', d: 'The bars of the door: a cross on you, then an X. One step aside always clears it.' },
     ],
-    bossAlt: 'The Ashen Lich appears with its name card, at the end of the Abyss',
-    fireAlt: 'Glowing tiles around the warrior: the Lich\'s hellfire lands next turn',
+    bossAlt: 'The Ash Wyrm appears with its name card, in the Ashen Kiln',
+    wardenAlt: 'The Last Warden\'s attack: a cross of glowing tiles around the cleric, landing next turn',
     phoneKicker: 'On the phone',
     phoneTitle: ['Tap where you want to go,', 'the hero walks there.'],
     phoneLead: 'On a touch screen the hero finds the way and stops as soon as something shows up. Skills, potion and wait sit under your thumb, the talent tree and the bag one tap away.',
-    phoneAlt: 'Dungeon101 on a phone: the title screen, a fight in the Crypt, the Rogue\'s talent tree',
+    phoneAlt: 'Dungeon101 on a phone: the title screen, the hunter and his wolf in the Fungal Caves, the six heroes to choose from',
     sanctKicker: 'Between runs',
     sanctTitle: ['Death is permanent,', 'progress isn\'t.'],
-    sanctLead: 'Every run ends in embers: more the deeper you went and the more you killed. The Sanctuary turns them into health, damage, armor, potions, a talent point, a better torch. With the Family Vault, the best item of your last hero waits for the next one.',
-    sanctAlt: 'The Sanctuary: permanent upgrades bought with embers, two relics unlocked, the lifetime record',
+    sanctLead: 'Every run ends in embers: more the deeper you went and the more you killed. The Sanctuary turns them into fifty permanent upgrades on five shelves, five levels each: health, armor, mana, potions, a better torch, a merchant who gives a discount. The fifteen relics level up to five stars, and the Family Vault keeps your last hero\'s best item for the next one.',
+    endAlt: 'The end of a run: the paladin fell on floor 14 of 27 after four bosses, with the embers earned and the relics that went up a star',
+    sanctAlt: 'The Sanctuary: the Body shelf open, upgrades already bought and the ones you can afford',
     howKicker: 'How it works',
     howTitle: ['No engine,', 'just the browser.'],
     howLead: 'JavaScript modules, a canvas and Web Audio, with no libraries and no build step: the repository is the game.',
     steps: [
-      { t: 'The rules', d: 'A turn engine with no DOM: every action resolves the whole turn and returns events (attack, hit, death) that the screen plays back. The same code runs in Node, where a bot plays hundreds of runs to check the balance.' },
-      { t: 'The floors', d: 'Three generators, each checked for connectivity. Field of view by recursive shadowcasting, distance maps for the monsters and for tap-to-walk.' },
+      { t: 'The rules', d: 'A turn engine with no DOM: every action resolves the whole turn and returns events (attack, hit, death) that the screen plays back. The same code runs in Node, where a bot plays hundreds of runs and a test fails if a talent does nothing.' },
+      { t: 'The floors', d: 'Three generators and nine palettes, each floor checked for connectivity. Field of view by recursive shadowcasting, distance maps for the monsters and for tap-to-walk.' },
       { t: 'The light', d: 'Floors are painted once. Every frame adds soft fog from a one-pixel-per-tile mask, flickering torchlight, colored light, particles and screen shake. Every sound is synthesized.' },
-      { t: 'The saves', d: 'Run and Sanctuary in localStorage, after every turn. With Google, Firebase keeps a copy: the one with more embers wins, relics add up. Your progress only you can read, runs can be added and never edited.' },
+      { t: 'The saves', d: 'Run and Sanctuary in localStorage, after every turn. With Google, Firebase keeps a copy: the one with more embers wins, relics keep their highest level. Your progress only you can read, runs can be added and never edited.' },
     ],
     privacyTitle: 'Privacy',
     privacy: 'Without signing in, everything stays in your browser and the game contacts Google only to show the Hall of Fame. With Google, Firebase keeps your account ID, your progress and the runs you send. Name and email are never published.',
@@ -93,20 +118,21 @@ const c = {
     coffeeBtn: 'Buy me a coffee',
   },
   it: {
-    description: 'Dungeon101 è un roguelite a turni che si gioca nel browser: nove piani generati a caso, tre boss, morte permanente e un santuario che tiene i progressi. Gratis, niente da installare, open source.',
+    description: 'Dungeon101 è un roguelite a turni che si gioca nel browser: ventisette piani generati a caso in nove atti, nove boss, sei eroi, morte permanente e un santuario che tiene i progressi. Gratis, niente da installare, open source.',
     kicker: 'Gioco nel browser · open source · gratis',
-    tagline: ['Nove piani. Tre tiranni.', 'Una torcia.'],
+    tagline: ['Ventisette piani. Nove tiranni.', 'Una torcia.'],
     play: 'Gioca ora',
     source: 'Codice sorgente',
     meta: 'Computer e telefono · niente da installare · gratis, licenza MIT · italiano e inglese',
-    shotAlt: 'La maga lancia un dardo di fuoco contro un arciere goblin nelle Grotte Fungine, tra la luce della torcia, i funghi luminosi e una pozza d\'acqua',
+    shotAlt: 'La maga lancia un dardo di fuoco contro un marinaio annegato nella Cattedrale Sommersa, con un fuoco fatuo e un sacerdote della marea élite poco dietro',
+    numbers: [['27', 'piani'], ['9', 'boss'], ['6', 'eroi'], ['600', 'talenti'], ['50', 'potenziamenti'], ['15', 'reliquie']],
     does: 'Cosa fa', doesnt: 'Cosa non fa',
     doesList: [
-      'Nove piani in tre atti, la Cripta, le Grotte Fungine e l\'Abisso, generati da capo a ogni partita.',
-      'Combattimenti a turni su griglia: tiri di d20 contro l\'armatura, colpi critici, nemici élite con l\'aura viola.',
-      'Tre eroi con tre abilità ciascuno, e un albero dei talenti a tre rami per ogni eroe.',
-      'Tre boss i cui attacchi peggiori si illuminano a terra un turno prima di arrivare.',
-      'Morte permanente, poi il Santuario: le braci guadagnate morendo comprano potenziamenti permanenti, e i boss lasciano reliquie.',
+      'Ventisette piani in nove atti, dalla Cripta all\'Ultima Porta, generati da capo a ogni partita.',
+      'Combattimenti a turni su griglia: tiri di d20 contro l\'armatura, colpi critici che arrivano prima salendo di livello, nemici élite con l\'aura viola.',
+      'Sei eroi con tre abilità ciascuno, pagate in mana, e cinque rami di talenti per eroe.',
+      'Nove boss i cui attacchi peggiori si illuminano a terra un turno prima di arrivare.',
+      'Morte permanente, poi il Santuario: le braci guadagnate morendo comprano cinquanta potenziamenti permanenti, e i boss lasciano reliquie che salgono di livello.',
       'Si salva a ogni turno. Tastiera o touch, italiano o inglese.',
     ],
     doesntList: [
@@ -115,55 +141,79 @@ const c = {
       'Non pubblica nome ed email. Nell\'Albo d\'onore compare il nome che dai all\'eroe.',
       'Non vende niente. Le braci si guadagnano morendo, l\'unica moneta che il dungeon accetta.',
       'Non serve scaricare niente, né un motore, né un plugin. È una pagina web con un canvas.',
-      'Non è clemente. Il bot che lo collauda vince più o meno una partita su tre.',
+      'Non è clemente. È fatto per essere rigiocato tante volte: i piani in fondo sono per eroi con un Santuario pieno alle spalle.',
     ],
-    heroKicker: 'Tre eroi',
+    heroKicker: 'Sei eroi',
     heroTitle: ['Scegli l\'eroe,', 'poi scegli la rissa.'],
-    heroLead: 'Ogni eroe parte con un\'abilità e impara le altre due dall\'albero dei talenti. Ogni livello vale un punto talento, e un po\' di vita.',
+    heroLead: 'Ogni eroe parte con un\'abilità e impara le altre due dall\'albero dei talenti. Le abilità costano mana, che torna un po\' a ogni turno. Ogni livello vale un punto talento, e un po\' di vita.',
     heroes: [
       { art: 'hero-warrior', color: '#f0a03c', name: 'Guerriero', blurb: 'Armatura pesante, spada lunga e nessun piano B.', skills: ['Fendente', 'Colpo di scudo', 'Carica'] },
       { art: 'hero-mage', color: '#5cc8ff', name: 'Maga', blurb: 'Fragile, lontana e decisamente in fiamme.', skills: ['Dardo di fuoco', 'Nova di gelo', 'Traslazione'] },
       { art: 'hero-rogue', color: '#5ee08a', name: 'Ladro', blurb: 'Colpisce per primo, colpisce due volte, al terzo è già sparito.', skills: ['Passo d\'ombra', 'Lama avvelenata', 'Bomba fumogena'] },
+      { art: 'hero-cleric', color: '#ffd76b', name: 'Chierico', blurb: 'Tiene in vita la compagnia, soprattutto sé stesso.', skills: ['Punizione', 'Ristoro', 'Santuario'] },
+      { art: 'hero-paladin', color: '#e8e2c8', name: 'Paladino', blurb: 'Lento, rumoroso e molto difficile da spostare.', skills: ['Egida', 'Martello', 'Consacrazione'] },
+      { art: 'hero-hunter', color: '#8fd14f', name: 'Cacciatore', blurb: 'Spara da tre stanze di distanza e lascia parlare il lupo.', skills: ['Salva di frecce', 'Trappola', 'Chiama la bestia'] },
     ],
     fightKicker: 'Un turno alla volta',
     fightTitle: ['Ti muovi tu,', 'si muove tutto.'],
-    fightLead: 'Ogni attacco è un d20 più il tuo bonus contro l\'armatura del nemico. Il 20 naturale raddoppia i danni; il Ladro va a segno in pieno prima degli altri e, con Assassino, li triplica. I nemici si accorgono di te quando tu vedi loro, gli arcieri tengono le distanze, i ratti arrivano in branco e le melme si dividono in due.',
-    cryptAlt: 'Il guerriero circondato da scheletri, un ghoul e ratti della peste nella Cripta, con i danni e i colpi mancati a mezz\'aria',
-    actKicker: 'Tre atti',
-    actTitle: ['Nove piani,', 'tre modi di costruire un dungeon.'],
-    actLead: 'Ogni piano viene generato quando ci arrivi, controllato perché ogni casella sia raggiungibile, e le scale finiscono nel punto più lontano. Con l\'atto cambia l\'aspetto, e cambia anche il generatore.',
-    abyssAlt: 'Il ladro mette a segno un critico da 60 accanto a una pozza di lava nell\'Abisso',
+    fightLead: 'Ogni attacco è un d20 più il tuo bonus contro l\'armatura del nemico. Il 20 naturale raddoppia i danni, e ogni cinque livelli il critico arriva un punto prima. I nemici si accorgono di te quando tu vedi loro, gli arcieri tengono le distanze, i ratti arrivano in branco e le melme si dividono in due. Frecce e incantesimi si fermano sui muri e sul primo corpo che trovano, loro e tuo.',
+    cryptAlt: 'Il guerriero circondato da scheletri, un ghoul e ratti della peste nella Cripta, con i danni e un colpo mancato a mezz\'aria',
+    talKicker: 'Talenti',
+    talTitle: ['Cinque rami,', 'due scelte a livello.'],
+    talLead: 'Ogni eroe ha cinque rami di talenti da dieci livelli, e a ogni livello ci sono due talenti: ne prendi uno e l\'altro si chiude per sempre. Un ramo lo apri all\'inizio e il secondo al livello 10, così una partita è un albero portato fino in fondo o due portati a metà.',
+    talAlt: 'L\'albero dei talenti del cacciatore: aperti i rami Bestia e Freccia, Legame di sangue sul punto di essere imparato',
+    lootKicker: 'Bottino',
+    lootTitle: ['Quattro rarità,', 'una freccia.'],
+    lootLead: 'Armi, armature e monili in quattro rarità, sedici tipi di pozioni e pergamene che si impilano nello zaino, forzieri, fonti e, su certi piani, un mercante. Lo zaino mette quello che hai trovato accanto a quello che indossi, riga per riga: la differenza è un numero con la freccia.',
+    lootAlt: 'L\'inventario confronta una spada leggendaria con quella equipaggiata: più danni, più precisione, segnata come Meglio',
+    actKicker: 'Nove atti',
+    actTitle: ['Ventisette piani,', 'tre modi di costruire un dungeon.'],
+    actLead: 'Ogni piano viene generato quando ci arrivi, controllato perché ogni casella sia raggiungibile, e le scale finiscono nel punto più lontano. Stanze e corridoi, grotte cresciute come cellule, saloni intorno alla lava: a ogni atto cambiano l\'aspetto e i mostri.',
+    forgeAlt: 'Il paladino cala il martello su un segugio di brace nella Fornace di Brace, con una melma di magma e uno spettro di cenere élite accanto',
     acts: [
       { t: 'La Cripta', f: 'Piani 1-3', d: 'Stanze e corridoi con colonne e torce alle pareti. Ratti, scheletri, ghoul, cultisti.' },
       { t: 'Le Grotte Fungine', f: 'Piani 4-6', d: 'Cresciute con gli automi cellulari: niente muri dritti, pozze d\'acqua, funghi luminosi. Pipistrelli, arcieri goblin, ragni, melme.' },
       { t: 'L\'Abisso', f: 'Piani 7-9', d: 'Grandi stanze intorno a pozze di lava che illuminano il buio. Diavoletti, spettri, golem d\'ossidiana.' },
+      { t: 'La Fornace di Brace', f: 'Piani 10-12', d: 'Di nuovo la lava, più calda. Segugi di brace che fanno due passi a turno, melme di magma, spettri di cenere, golem di forgia.' },
+      { t: 'La Cattedrale Sommersa', f: 'Piani 13-15', d: 'Navate allagate, cresciute come le grotte. Marinai annegati, fuochi fatui, sacerdoti della marea, golem pallidi.' },
+      { t: 'Il Trono Vuoto', f: 'Piani 16-18', d: 'Di nuovo saloni e corridoi, sorvegliati da quello che l\'Abisso si è lasciato dietro: diavoletti, spettri, golem, fuochi fatui.' },
+      { t: 'La Cisterna Nera', f: 'Piani 19-21', d: 'Acqua nera e chi ci è annegato dentro: marinai, sacerdoti della marea, golem pallidi, spettri di cenere.' },
+      { t: 'La Fornace di Cenere', f: 'Piani 22-24', d: 'L\'ultimo fuoco prima della fine. Segugi, golem di forgia, melme di magma, diavoletti.' },
+      { t: 'L\'Ultima Porta', f: 'Piani 25-27', d: 'Dove finiscono le scale. Spettri, fuochi fatui, golem di forgia e pallidi, e chi custodisce la porta.' },
     ],
     bossKicker: 'I boss',
-    bossTitle: ['Tre tiranni,', 'una regola: guarda per terra.'],
-    bossLead: 'Ogni tre piani le scale restano sigillate finché il guardiano non cade. Gli attacchi peggiori si annunciano: le caselle si illuminano un turno prima, così un eroe attento non li prende mai. Uccidine uno per la prima volta e la sua reliquia è tua per sempre.',
+    bossTitle: ['Nove tiranni,', 'una regola: guarda per terra.'],
+    bossLead: 'Ogni tre piani le scale restano sigillate finché il guardiano non cade. Gli attacchi peggiori si annunciano: le caselle si illuminano un turno prima, così un eroe attento si sposta in tempo. A metà vita picchiano più forte. Uccidine uno e la sua reliquia è tua, in questa partita e nelle prossime.',
     bosses: [
-      { art: 'boss-bone-king', name: 'Il Re d\'Ossa', d: 'Rialza gli scheletri e ti pianta spuntoni d\'osso intorno. A metà vita picchia più forte.' },
+      { art: 'boss-bone-king', name: 'Il Re d\'Ossa', d: 'Rialza gli scheletri e ti pianta spuntoni d\'osso intorno.' },
       { art: 'boss-broodmother', name: 'La Madre della Covata', d: 'Chiama i ragnetti, ti inchioda con la ragnatela e, a metà vita, fa piovere acido.' },
-      { art: 'boss-lich', name: 'Il Lich di Cenere', d: 'Si teletrasporta via quando ti avvicini, lancia dardi e incendia caselle tre per tre.' },
+      { art: 'boss-lich', name: 'Il Lich di Cenere', d: 'Si teletrasporta via quando ti avvicini, lancia dardi e dà fuoco al pavimento.' },
+      { art: 'boss-chain-lord', name: 'Il Signore delle Catene', d: 'Batte l\'incudine: anelli di fuoco, braci che camminano, e da vicino ti dà fuoco.' },
+      { art: 'boss-frost-queen', name: 'La Regina del Gelo', d: 'Gela il terreno sotto di te, scivola via quando ti avvicini, chiama gli annegati.' },
+      { art: 'boss-first-king', name: 'Il Primo Re', d: 'Tutto quello che facevano i cinque prima di lui, insieme: cavalieri, spuntoni, un colpo che stordisce.' },
+      { art: 'boss-drowned-drake', name: 'Il Draco Annegato', d: 'Soffia gelo in linea retta, si immerge quando lo raggiungi e riemerge altrove.' },
+      { art: 'boss-ash-wyrm', name: 'Il Verme di Cenere', d: 'Batte le ali e piove cenere intorno a te, mentre segugi e braci ti danno la caccia.' },
+      { art: 'boss-last-warden', name: 'L\'Ultimo Custode', d: 'Le sbarre della porta: una croce su di te, poi una X. Un passo di lato basta sempre.' },
     ],
-    bossAlt: 'Il Lich di Cenere si presenta con il suo nome, in fondo all\'Abisso',
-    fireAlt: 'Caselle illuminate intorno al guerriero: il fuoco infernale del Lich arriva al turno dopo',
+    bossAlt: 'Il Verme di Cenere si presenta con il suo nome, nella Fornace di Cenere',
+    wardenAlt: 'L\'attacco dell\'Ultimo Custode: una croce di caselle illuminate intorno al chierico, che arriva al turno dopo',
     phoneKicker: 'Sul telefono',
     phoneTitle: ['Tocca dove vuoi andare,', 'l\'eroe ci va.'],
     phoneLead: 'Sul touch l\'eroe trova la strada da solo e si ferma appena spunta qualcosa. Abilità, pozione e attesa stanno sotto il pollice, l\'albero dei talenti e lo zaino a un tocco.',
-    phoneAlt: 'Dungeon101 sul telefono: la schermata iniziale, un combattimento nella Cripta, l\'albero dei talenti del Ladro',
+    phoneAlt: 'Dungeon101 sul telefono: la schermata iniziale, il cacciatore e il suo lupo nelle Grotte Fungine, i sei eroi tra cui scegliere',
     sanctKicker: 'Tra una partita e l\'altra',
     sanctTitle: ['La morte è per sempre,', 'i progressi pure.'],
-    sanctLead: 'Ogni partita finisce in braci: tante più quanto sei sceso in fondo e quanti ne hai fatti fuori. Il Santuario le trasforma in vita, danni, armatura, pozioni, un punto talento, una torcia migliore. Con la Cripta di famiglia, l\'oggetto migliore dell\'ultimo eroe aspetta il prossimo.',
-    sanctAlt: 'Il Santuario: potenziamenti permanenti comprati con le braci, due reliquie sbloccate, i record di tutte le partite',
+    sanctLead: 'Ogni partita finisce in braci: tante più quanto sei sceso in fondo e quanti ne hai fatti fuori. Il Santuario le trasforma in cinquanta potenziamenti permanenti su cinque ripiani, cinque livelli ciascuno: vita, armatura, mana, pozioni, una torcia migliore, un mercante che fa lo sconto. Le quindici reliquie salgono fino a cinque stelle, e la Cripta di famiglia tiene l\'oggetto migliore dell\'ultimo eroe per il prossimo.',
+    endAlt: 'La fine di una partita: il paladino è caduto al piano 14 di 27 dopo quattro boss, con le braci guadagnate e le reliquie salite di una stella',
+    sanctAlt: 'Il Santuario: il ripiano Corpo aperto, i potenziamenti già comprati e quelli alla tua portata',
     howKicker: 'Come funziona',
     howTitle: ['Nessun motore,', 'solo il browser.'],
     howLead: 'Moduli JavaScript, un canvas e Web Audio, senza librerie e senza build: la repository è il gioco.',
     steps: [
-      { t: 'Le regole', d: 'Un motore a turni senza DOM: ogni azione risolve tutto il turno e restituisce eventi (attacco, colpo, morte) che lo schermo poi mette in scena. Lo stesso codice gira in Node, dove un bot gioca centinaia di partite per controllare il bilanciamento.' },
-      { t: 'I piani', d: 'Tre generatori, ognuno controllato perché sia tutto raggiungibile. Campo visivo con shadowcasting ricorsivo, mappe delle distanze per i mostri e per il tocca-e-cammina.' },
+      { t: 'Le regole', d: 'Un motore a turni senza DOM: ogni azione risolve tutto il turno e restituisce eventi (attacco, colpo, morte) che lo schermo poi mette in scena. Lo stesso codice gira in Node, dove un bot gioca centinaia di partite e un test fallisce se un talento non fa niente.' },
+      { t: 'I piani', d: 'Tre generatori e nove tavolozze, ogni piano controllato perché sia tutto raggiungibile. Campo visivo con shadowcasting ricorsivo, mappe delle distanze per i mostri e per il tocca-e-cammina.' },
       { t: 'La luce', d: 'Il piano si dipinge una volta. Ogni fotogramma aggiunge la nebbia morbida da una maschera di un pixel per casella, la torcia che tremola, luci colorate, particelle e scossoni. Ogni suono è sintetizzato.' },
-      { t: 'I salvataggi', d: 'Partita e Santuario in localStorage, a ogni turno. Con Google, Firebase ne tiene una copia: vince quella con più braci, le reliquie si sommano. I tuoi progressi li leggi solo tu, le partite si aggiungono e non si modificano.' },
+      { t: 'I salvataggi', d: 'Partita e Santuario in localStorage, a ogni turno. Con Google, Firebase ne tiene una copia: vince quella con più braci, le reliquie tengono il livello più alto. I tuoi progressi li leggi solo tu, le partite si aggiungono e non si modificano.' },
     ],
     privacyTitle: 'Privacy',
     privacy: 'Senza accesso tutto resta nel tuo browser e il gioco contatta Google solo per mostrare l\'Albo d\'onore. Con Google, Firebase conserva l\'ID dell\'account, i progressi e le partite che mandi. Nome ed email non vengono mai pubblicati.',
@@ -203,7 +253,15 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
 
   <!-- THE GAME -->
   <section class="wrap pb-12">
-    <img src={img('caves')} alt={c.shotAlt} width="1600" height="1000" class={`reveal ${frame}`} />
+    <img src={img('cathedral')} alt={c.shotAlt} width="1600" height="1000" class={`reveal ${frame}`} />
+    <dl class="mt-4 grid grid-cols-3 gap-4 md:grid-cols-6">
+      {c.numbers.map(([n, l], i) => (
+        <div class="spot reveal flex flex-col-reverse px-2 py-5 text-center md:p-5" style={`--d:${i * 60}ms`}>
+          <dt class="mt-1 text-xs text-muted sm:text-sm">{l}</dt>
+          <dd class="serif text-4xl text-ink">{n}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
 
   <!-- DOES / DOESN'T -->
@@ -223,10 +281,10 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
     <p class="kicker reveal">{c.heroKicker}</p>
     <h2 class="h-section reveal mt-4" style="--d:80ms">{c.heroTitle[0]} <span class="serif grad">{c.heroTitle[1]}</span></h2>
     <p class="lead reveal mt-6 max-w-2xl" style="--d:120ms">{c.heroLead}</p>
-    <div class="mt-14 grid gap-4 md:grid-cols-3">
+    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {c.heroes.map((h, i) => (
-        <div class="spot reveal flex flex-col items-center p-8 text-center" style={`--d:${i * 90}ms`}>
-          <img src={token(h.art)} alt="" width="160" height="160" loading="lazy" class="size-36 rounded-full" style={`box-shadow: 0 0 0 3px ${h.color}, 0 20px 50px -10px ${h.color}88`} />
+        <div class="spot reveal flex flex-col items-center p-8 text-center" style={`--d:${(i % 3) * 90}ms`}>
+          <img src={token(h.art)} alt="" width="160" height="160" loading="lazy" class="size-32 rounded-full" style={`box-shadow: 0 0 0 3px ${h.color}, 0 20px 50px -10px ${h.color}88`} />
           <h3 class="mt-6 text-2xl font-semibold tracking-tight" style={`color:${h.color}`}>{h.name}</h3>
           <p class="mt-2 text-muted">{h.blurb}</p>
           <div class="mt-5 flex flex-wrap justify-center gap-2">{h.skills.map((s) => <span class="chip">{s}</span>)}</div>
@@ -247,15 +305,39 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
     </div>
   </section>
 
-  <!-- THREE ACTS -->
+  <!-- TALENTS -->
+  <section class="wrap py-12">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.6fr_1fr]">
+      <img src={img('talents')} alt={c.talAlt} width="1600" height="1000" loading="lazy" class={`reveal order-last lg:order-first ${frame}`} />
+      <div>
+        <p class="kicker reveal">{c.talKicker}</p>
+        <h2 class="h-section reveal mt-4" style="--d:80ms">{c.talTitle[0]} <span class="serif grad">{c.talTitle[1]}</span></h2>
+        <p class="lead reveal mt-6" style="--d:120ms">{c.talLead}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOOT -->
+  <section class="wrap py-12">
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <p class="kicker reveal">{c.lootKicker}</p>
+        <h2 class="h-section reveal mt-4" style="--d:80ms">{c.lootTitle[0]} <span class="serif grad">{c.lootTitle[1]}</span></h2>
+        <p class="lead reveal mt-6" style="--d:120ms">{c.lootLead}</p>
+      </div>
+      <img src={img('inventory')} alt={c.lootAlt} width="1600" height="1000" loading="lazy" class={`reveal ${frame}`} />
+    </div>
+  </section>
+
+  <!-- NINE ACTS -->
   <section class="wrap py-24">
     <p class="kicker reveal">{c.actKicker}</p>
     <h2 class="h-section reveal mt-4" style="--d:80ms">{c.actTitle[0]} <span class="serif grad">{c.actTitle[1]}</span></h2>
     <p class="lead reveal mt-6 max-w-2xl" style="--d:120ms">{c.actLead}</p>
-    <img src={img('abyss')} alt={c.abyssAlt} width="1600" height="1000" loading="lazy" class={`reveal mt-14 ${frame}`} />
+    <img src={img('forge')} alt={c.forgeAlt} width="1600" height="1000" loading="lazy" class={`reveal mt-14 ${frame}`} />
     <ol class="mt-4 grid gap-4 md:grid-cols-3">
       {c.acts.map((a, i) => (
-        <li class="spot reveal p-8" style={`--d:${i * 90}ms`}>
+        <li class="spot reveal p-8" style={`--d:${(i % 3) * 90}ms`}>
           <span class="kicker text-faint">{a.f}</span>
           <h3 class="mt-3 text-xl font-semibold tracking-tight">{a.t}</h3>
           <p class="mt-3 leading-relaxed text-muted">{a.d}</p>
@@ -271,7 +353,7 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
     <p class="lead reveal mt-6 max-w-2xl" style="--d:120ms">{c.bossLead}</p>
     <div class="mt-14 grid gap-4 md:grid-cols-3">
       {c.bosses.map((b, i) => (
-        <div class="spot reveal flex items-center gap-5 p-6" style={`--d:${i * 90}ms`}>
+        <div class="spot reveal flex items-center gap-5 p-6" style={`--d:${(i % 3) * 90}ms`}>
           <img src={token(b.art)} alt="" width="96" height="96" loading="lazy" class="size-20 shrink-0 rounded-full shadow-[0_0_0_3px_#ff5a3c,0_14px_40px_-8px_rgb(255_90_60/0.6)]" />
           <div><h3 class="text-lg font-semibold tracking-tight">{b.name}</h3><p class="mt-1 text-sm leading-relaxed text-muted">{b.d}</p></div>
         </div>
@@ -279,7 +361,7 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
     </div>
     <div class="mt-4 grid gap-4 lg:grid-cols-2">
       <img src={img('boss')} alt={c.bossAlt} width="1600" height="1000" loading="lazy" class={`reveal ${frame}`} />
-      <img src={img('hellfire')} alt={c.fireAlt} width="1600" height="1000" loading="lazy" class={`reveal ${frame}`} style="--d:90ms" />
+      <img src={img('warden')} alt={c.wardenAlt} width="1600" height="1000" loading="lazy" class={`reveal ${frame}`} style="--d:90ms" />
     </div>
   </section>
 
@@ -294,13 +376,12 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
 
   <!-- SANCTUARY -->
   <section class="wrap py-12">
-    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.6fr]">
-      <div>
-        <p class="kicker reveal">{c.sanctKicker}</p>
-        <h2 class="h-section reveal mt-4" style="--d:80ms">{c.sanctTitle[0]} <span class="serif grad">{c.sanctTitle[1]}</span></h2>
-        <p class="lead reveal mt-6" style="--d:120ms">{c.sanctLead}</p>
-      </div>
-      <img src={img('sanctuary')} alt={c.sanctAlt} width="1600" height="1000" loading="lazy" class={`reveal ${frame}`} />
+    <p class="kicker reveal">{c.sanctKicker}</p>
+    <h2 class="h-section reveal mt-4" style="--d:80ms">{c.sanctTitle[0]} <span class="serif grad">{c.sanctTitle[1]}</span></h2>
+    <p class="lead reveal mt-6 max-w-3xl" style="--d:120ms">{c.sanctLead}</p>
+    <div class="mt-14 grid gap-4 lg:grid-cols-2">
+      <img src={img('end')} alt={c.endAlt} width="1600" height="1000" loading="lazy" class={`reveal ${frame}`} />
+      <img src={img('sanctuary')} alt={c.sanctAlt} width="1600" height="1000" loading="lazy" class={`reveal ${frame}`} style="--d:90ms" />
     </div>
   </section>
 
