@@ -36,15 +36,15 @@ const c = {
     indents: [['  ', '2 spazi'], ['    ', '4 spazi'], ['\t', 'Tab'], ['', 'Minificato']],
     valid: 'JSON valido · {a} → {b}', at: 'riga {line}, colonna {col}',
     does: [
-      'Rientra con 2 o 4 spazi o con le tabulazioni, oppure mette tutto su una riga.',
-      'Ordina le chiavi in ordine alfabetico a ogni livello, comodo prima di confrontare due file.',
+      'Indenta con 2 o 4 spazi o con le tabulazioni, oppure mette tutto su una riga.',
+      'Mette le chiavi in ordine alfabetico a ogni livello, comodo prima di confrontare due file.',
       'Indica riga e colonna esatte quando il JSON non è valido.',
-      'Tiene esatti gli interi con più di 15 cifre, che quasi tutti i formattatori arrotondano senza dirlo.',
+      'Mantiene esatti gli interi con più di 15 cifre, che quasi tutti i formattatori arrotondano senza dirlo.',
     ],
     doesnt: [
       'Non invia i tuoi dati da nessuna parte: li legge il browser.',
       'Non accetta commenti o virgole finali. Quello è JSON5 o JSONC, non JSON.',
-      'Non ripara da solo il JSON rotto. Ti dice dove, la riparazione è tua.',
+      'Non ripara da solo il JSON rotto. Ti dice dove: a ripararlo pensi tu.',
     ],
   },
 }[lang];

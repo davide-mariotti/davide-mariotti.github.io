@@ -67,9 +67,9 @@ const c = {
     coffeeBtn: 'Buy me a coffee',
   },
   it: {
-    description: 'Money legge estratti conto, bollette e buste paga sul tuo PC, smista ogni spesa in categorie e ti fa vedere dove vanno i soldi. Gratis, open source, niente esce dal tuo PC.',
+    description: 'Money legge estratti conto, bollette e buste paga sul tuo PC, smista ogni spesa in categorie e ti mostra dove vanno i soldi. Gratis, open source, niente esce dal tuo PC.',
     kicker: 'Windows · open source · in sviluppo',
-    tagline: ['Estratti, bollette e buste paga,', 'messi in fila.'],
+    tagline: ['Estratti, bollette e buste paga,', 'finalmente in ordine.'],
     download: 'Scarica (zip)',
     source: 'Codice sorgente',
     meta: 'Windows · Python 3.12+ · gratis, licenza MIT · interfaccia in italiano',
@@ -80,12 +80,12 @@ const c = {
       'Controlla ogni file sui totali stampati: se non tornano, il file non entra.',
       'Archivia ogni documento nella cartella giusta, rinominato e compresso. Importarlo due volte non cambia niente.',
       'Smista ogni movimento in categorie su tre livelli. La categoria di un esercente la scegli una volta, poi va da sola.',
-      'Ti fa vedere il mese contro i 12 prima, dove vanno i soldi, budget, obiettivo di risparmio, bollette, auto, stipendio, mutuo.',
+      'Confronta il mese con i 12 precedenti e ti mostra dove vanno i soldi, budget, obiettivo di risparmio, bollette, auto, stipendio, mutuo.',
       'Non conta niente due volte: l\'addebito della carta sul conto e i giroconti tra i tuoi conti restano fuori dalle spese.',
     ],
     doesntList: [
       'Non si collega alla banca. Niente credenziali, niente open banking: gli estratti li scarichi tu, Money li legge.',
-      'Non manda i tuoi dati da nessuna parte. Niente cloud, niente account, niente telemetria, la pagina raggiungibile solo dal tuo PC.',
+      'Non manda i tuoi dati da nessuna parte. Niente cloud, niente account, niente telemetria, e la pagina è raggiungibile solo dal tuo PC.',
       'Non legge tutte le banche del mondo. Per ora Nexi, Crédit Agricole, Hype, Revolut, PayPal, Eni Plenitude, Acque SpA, Zucchetti.',
       'Non parla ancora inglese: l\'interfaccia è in italiano.',
       'Non si installa ancora con un clic: oggi gira con Python. Un\'app per Windows tutta sua è in arrivo.',
@@ -93,7 +93,7 @@ const c = {
     ],
     limitsKicker: 'Dove vanno i soldi',
     limitsTitle: ['Dove puoi', 'limitarti.'],
-    limitsLead: 'Money mette gli ultimi tre mesi contro i dodici prima e ti fa vedere le spese che decidi tu (niente affitto, auto, salute o tasse) che stanno crescendo, con quanto in più all\'anno. Accanto, ogni abbonamento e quanto costa in un anno. Poi i budget per categoria e un obiettivo di risparmio: quanto è libero, quanto serve al mese, quando ci arrivi al tuo ritmo.',
+    limitsLead: 'Money confronta gli ultimi tre mesi con i dodici precedenti e ti mostra le spese che decidi tu (niente affitto, auto, salute o tasse) che stanno crescendo, e quanto ti costano in più all\'anno. Accanto, ogni abbonamento e quanto costa in un anno. Poi i budget per categoria e un obiettivo di risparmio: quanto ti resta, quanto mettere da parte al mese, quando ci arrivi a questo ritmo.',
     limitsAlt: 'Dove puoi limitarti: spese sopra il solito, abbonamenti attivi, budget del mese e obiettivo di risparmio',
     catKicker: 'Categorie',
     catTitle: ['Clicchi una categoria,', 'scendi di un livello.'],
@@ -101,15 +101,15 @@ const c = {
     catAlt: 'La categoria Ristorazione in Money: totale, mese per mese, sottocategorie, movimenti ed esercenti',
     billsKicker: 'Casa e bollette',
     billsTitle: ['Non solo quanto hai pagato:', 'quanto hai consumato.'],
-    billsLead: 'Le bollette di luce, gas e acqua non diventano movimenti: finiscono in una tabella loro, con periodo, consumi e prezzo. Money abbina ognuna al suo pagamento sul conto, poi ti fa vedere i consumi contro gli stessi mesi di un anno prima e il prezzo vero per kWh, Smc e metro cubo, canone RAI escluso.',
+    billsLead: 'Le bollette di luce, gas e acqua non diventano movimenti: finiscono in una tabella a parte, con periodo, consumi e prezzo. Money abbina ognuna al suo pagamento sul conto, poi confronta i consumi con gli stessi mesi dell\'anno prima e il prezzo vero per kWh, Smc e metro cubo, canone RAI escluso.',
     billsAlt: 'Casa e bollette: utenze mese per mese, anno per anno, pagamenti, consumi e prezzo vero per unità',
     howKicker: 'Come funziona',
     howTitle: ['Trascini i file,', 'Money fa il resto.'],
-    howLead: 'La finestra nuova, in arrivo come app per Windows, fa proprio questo: trascini estratti, bollette e buste paga, lei ti dice cosa ha letto.',
-    windowAlt: 'La finestra nuova di Money: trascini i file, e ognuno torna letto, archiviato, doppione o sconosciuto',
+    howLead: 'La nuova finestra, in arrivo come app per Windows, fa proprio questo: trascini estratti, bollette e buste paga e ti dice cosa ha letto.',
+    windowAlt: 'La nuova finestra di Money: trascini i file, e ognuno torna letto, archiviato, doppione o sconosciuto',
     steps: [
       { t: 'Riconosciuto', d: 'Ogni documento viene riconosciuto dal testo, non dal nome: un estratto Nexi, un CSV della banca, una bolletta della luce, una busta paga.' },
-      { t: 'Controllato', d: 'I movimenti devono fare il totale stampato e i saldi devono tornare. Se qualcosa non torna, il file resta fuori e ti viene detto perché.' },
+      { t: 'Controllato', d: 'I movimenti devono corrispondere al totale stampato e i saldi devono tornare. Se qualcosa non torna, il file resta fuori e ti viene detto perché.' },
       { t: 'Archiviato', d: 'Rinominato per mese, compresso, spostato nella sua cartella. Un doppione, stesso file o stesso testo, viene scartato.' },
       { t: 'Smistato', d: 'Le regole trasformano gli esercenti in categorie. Quelli sconosciuti aspettano in un elenco: una scelta ciascuno, e la regola resta per sempre.' },
     ],
@@ -119,7 +119,7 @@ const c = {
     firstTitle: 'Primo avvio',
     first: 'Installa Python 3.12 o più recente, spuntando Add python.exe to PATH. Scarica il codice e scompattalo in una cartella che non sposti. Doppio clic su Money.bat: la prima volta installa quello che serve, qualche minuto, poi si apre il browser su Money. Metti i tuoi file in data\\nuovi o trascinali in Importa.',
     coffeeTitle: ['Ti ha fatto ritrovare l\'abbonamento', 'di cui ti eri dimenticato?'],
-    coffeeText: 'Money è gratis e resta gratis. Se ti ha fatto vedere dove vanno i soldi, un caffè su Ko-fi è il modo in cui nasce la prossima app.',
+    coffeeText: 'Money è gratis e resta gratis. Se ti ha fatto vedere dove vanno i soldi, un caffè su Ko-fi aiuta a far nascere la prossima app.',
     coffeeBtn: 'Offrimi un caffè',
   },
 }[lang];
@@ -130,7 +130,7 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
 <Layout lang={lang} title="Money" description={c.description} path="/apps/money/" image="/og-money.png">
   <!-- HERO -->
   <section class="relative isolate overflow-hidden">
-    <div aria-hidden="true" class="pointer-events-none absolute right-[-10%] top-[10%] -z-10 h-[40rem] w-[40rem] rounded-full bg-[#1d4ed8]/25 blur-[150px]"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(#000_60%,transparent)]"><div class="absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-[#1d4ed8]/25 blur-[150px]"></div></div>
     <div class="wrap grid items-center gap-12 pb-16 pt-40 lg:grid-cols-[1.3fr_1fr]">
       <div>
         <p class="kicker blur-word">{c.kicker}</p>
@@ -146,7 +146,7 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
       </div>
       <div class="blur-word relative mx-auto" style="--i:3">
         <div aria-hidden="true" class="absolute inset-8 rounded-[30%] bg-[#1d4ed8] opacity-60 blur-3xl"></div>
-        <img src="/assets/icons/apps/money.svg" alt="Money icon" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
+        <img src="/assets/icons/apps/money.svg" alt="" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
       </div>
     </div>
   </section>

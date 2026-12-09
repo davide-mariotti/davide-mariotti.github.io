@@ -5,6 +5,7 @@ import { localize, type Lang } from '../../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const mb = (n: number) => `${n.toLocaleString(lang)} MB`; // 1.1 MB, 1,1 MB in Italian
 const c = {
   en: {
     title: 'Apps',
@@ -16,7 +17,7 @@ const c = {
     hoard: 'What fills your disks, on a map coloured by kind of file. It points at what can go, deletes nothing, and warns you from the tray when a drive runs low.',
     vigil: 'Temperatures, fans and power draw of your PC, and the fans do what you say: Auto, Fixed, or a curve you drag. It works out what\'s inside on its own.',
     sentinel: 'Keeps your Windows PC awake. Lunch break, battery alerts, an eye in the tray that tells you what it\'s doing.',
-    drafta: "Your fantasy football draft, live and in turns: a room, a link for the group chat, a notification when it's your pick.",
+    drafta: "Your fantasy football draft, live and turn by turn: a room, a link for the group chat, a notification when it's your pick.",
     web: 'Web app',
     discover: 'Discover',
     ascendkeep: 'A tower defense where losing is part of the plan: waves of Voidborn, 100 tiers, bosses, a skill tree.',
@@ -30,7 +31,7 @@ const c = {
     money: 'Legge estratti conto, bollette e buste paga sul tuo PC, smista ogni spesa e ti fa vedere dove vanno i soldi.',
     hush: 'Un tasto spegne il microfono in tutte le app, e Hush ti dice chi ti sta ascoltando e chi ti sta guardando.',
     hoard: 'Cosa riempie i tuoi dischi, su una mappa colorata per tipo di file. Ti indica cosa si può togliere, non cancella niente, e dalla tray ti avvisa quando un disco si riempie.',
-    vigil: 'Temperature, ventole e consumi del tuo PC, e le ventole fanno quello che dici tu: Auto, Fisso, o una curva che trascini. Capisce da solo cosa c\'è dentro.',
+    vigil: 'Temperature, ventole e consumi del tuo PC, e le ventole fanno quello che dici tu: Auto, Fisso o una curva che trascini. Capisce da solo cosa c\'è dentro.',
     sentinel: "Tiene sveglio il tuo PC Windows. Pausa pranzo, avvisi batteria, un occhio nella tray che ti dice cosa sta facendo.",
     drafta: "L'asta del fantacalcio a turni e in diretta: una stanza, un link per il gruppo, una notifica quando tocca a te.",
     web: 'Web app',
@@ -51,7 +52,7 @@ const c = {
     <a href={localize(lang, '/apps/vigil/')} class="spot reveal group flex flex-col gap-8 p-8 sm:flex-row sm:items-center md:col-span-2">
       <img src="/assets/icons/apps/vigil.svg" alt="" width="112" height="112" class="size-28 shrink-0 drop-shadow-[0_20px_40px_rgb(194_65_12/0.45)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105" />
       <div>
-        <div class="flex flex-wrap gap-2"><span class="chip">Windows</span><span class="chip">v0.2.0</span><span class="chip">4 MB</span></div>
+        <div class="flex flex-wrap gap-2"><span class="chip">Windows</span><span class="chip">v0.2.0</span><span class="chip">{mb(4)}</span></div>
         <h2 class="mt-4 text-3xl font-semibold tracking-tight">Vigil</h2>
         <p class="mt-2 max-w-2xl text-muted">{c.vigil}</p>
         <p class="mt-5 inline-flex items-center gap-1.5 text-sm text-accent">{c.discover}<ArrowUpRight class="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></p>
@@ -60,7 +61,7 @@ const c = {
     <a href={localize(lang, '/apps/hoard/')} class="spot reveal group flex flex-col gap-8 p-8 sm:flex-row sm:items-center">
       <img src="/assets/icons/apps/hoard.svg" alt="" width="112" height="112" class="size-28 shrink-0 drop-shadow-[0_20px_40px_rgb(190_24_93/0.45)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105" />
       <div>
-        <div class="flex flex-wrap gap-2"><span class="chip">Windows</span><span class="chip">v0.1.0</span><span class="chip">1.1 MB</span></div>
+        <div class="flex flex-wrap gap-2"><span class="chip">Windows</span><span class="chip">v0.1.0</span><span class="chip">{mb(1.1)}</span></div>
         <h2 class="mt-4 text-3xl font-semibold tracking-tight">Hoard</h2>
         <p class="mt-2 text-muted">{c.hoard}</p>
         <p class="mt-5 inline-flex items-center gap-1.5 text-sm text-accent">{c.discover}<ArrowUpRight class="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></p>
@@ -69,7 +70,7 @@ const c = {
     <a href={localize(lang, '/apps/sentinel/')} class="spot reveal group flex flex-col gap-8 p-8 sm:flex-row sm:items-center" style="--d:90ms">
       <img src="/assets/icons/apps/sentinel.svg" alt="" width="112" height="112" class="size-28 shrink-0 drop-shadow-[0_20px_40px_rgb(14_116_144/0.45)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105" />
       <div>
-        <div class="flex flex-wrap gap-2"><span class="chip">Windows</span><span class="chip">v3.0.0</span><span class="chip">1.4 MB</span></div>
+        <div class="flex flex-wrap gap-2"><span class="chip">Windows</span><span class="chip">v3.0.0</span><span class="chip">{mb(1.4)}</span></div>
         <h2 class="mt-4 text-3xl font-semibold tracking-tight">Sentinel</h2>
         <p class="mt-2 text-muted">{c.sentinel}</p>
         <p class="mt-5 inline-flex items-center gap-1.5 text-sm text-accent">{c.discover}<ArrowUpRight class="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></p>
@@ -78,7 +79,7 @@ const c = {
     <a href={localize(lang, '/apps/hush/')} class="spot reveal group flex flex-col gap-8 p-8 sm:flex-row sm:items-center">
       <img src="/assets/icons/apps/hush.svg" alt="" width="112" height="112" class="size-28 shrink-0 drop-shadow-[0_20px_40px_rgb(161_98_7/0.5)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105" />
       <div>
-        <div class="flex flex-wrap gap-2"><span class="chip">Windows</span><span class="chip">v0.1.0</span><span class="chip">1.1 MB</span></div>
+        <div class="flex flex-wrap gap-2"><span class="chip">Windows</span><span class="chip">v0.1.0</span><span class="chip">{mb(1.1)}</span></div>
         <h2 class="mt-4 text-3xl font-semibold tracking-tight">Hush</h2>
         <p class="mt-2 text-muted">{c.hush}</p>
         <p class="mt-5 inline-flex items-center gap-1.5 text-sm text-accent">{c.discover}<ArrowUpRight class="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></p>

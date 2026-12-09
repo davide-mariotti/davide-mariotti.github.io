@@ -11,9 +11,9 @@ const img = (name: string) => `/assets/img/drafta/${name}.webp`;
 
 const c = {
   en: {
-    description: 'Drafta runs your fantasy football draft live and in turns: you open a room, your friends join from their phones, everyone picks when it is their turn. Free, open source, in the browser.',
+    description: 'Drafta runs your fantasy football draft live and turn by turn: you open a room, your friends join from their phones, everyone picks when it is their turn. Free, open source, in the browser.',
     kicker: 'Web app · open source · free',
-    tagline: ['Your fantasy football draft,', 'live and in turns.'],
+    tagline: ['Your fantasy football draft,', 'live, turn by turn.'],
     open: 'Open Drafta',
     source: 'Source code',
     meta: 'Browser and phone · Google sign-in · free, MIT license · interface in Italian',
@@ -28,7 +28,7 @@ const c = {
       'Players and prices from Fantacalcio.it, updated every day. CSV export, and import for a repair draft.',
     ],
     doesntList: [
-      'Run an auction. Nobody bids: each player costs his price, and the turn order does the balancing.',
+      'Run an auction. Nobody bids: every player costs their listed price, and the turn order does the balancing.',
       'Run your league. No line-ups, no match days, no scores: it ends when the rosters are full.',
       'Speak English: the app is in Italian, like the game it\'s for.',
       'Work offline, or without a Google account.',
@@ -68,11 +68,11 @@ const c = {
     open: 'Apri Drafta',
     source: 'Codice sorgente',
     meta: 'Browser e telefono · accesso con Google · gratis, licenza MIT · interfaccia in italiano',
-    shotAlt: 'Drafta durante un draft: il giocatore scelto, i giocatori liberi del ruolo che serve, otto rose con la squadra di turno per prima',
+    shotAlt: 'Drafta durante un\'asta: il giocatore scelto, i giocatori liberi del ruolo che serve, otto rose con la squadra di turno per prima',
     does: 'Cosa fa', doesnt: 'Cosa non fa',
     doesList: [
-      'Fa il draft del fantacalcio da 4 a 20 squadre, in diretta: ogni scelta compare subito sullo schermo di tutti.',
-      'Un codice e una password, o un link solo per il gruppo. L\'host dà a ogni amico una squadra e un colore.',
+      'Gestisce l\'asta del fantacalcio da 4 a 20 squadre, in diretta: ogni scelta compare subito sullo schermo di tutti.',
+      'Un codice e una password, o un unico link da mandare nel gruppo. L\'host dà a ogni amico una squadra e un colore.',
       'Turni in ordine: il primo giro lo mescola l\'host, poi sceglie prima chi ha speso meno.',
       'Ordine dei ruoli a scelta (3 portieri, 8 difensori, 8 centrocampisti, 6 attaccanti) e blocco portieri.',
       'Un timer per ogni scelta, con la scelta d\'ufficio allo scadere. Pausa, annulla, chat, la cronologia di tutte le scelte.',
@@ -84,7 +84,7 @@ const c = {
       'Non parla inglese: l\'app è in italiano, come il gioco per cui è fatta.',
       'Non funziona offline, né senza un account Google.',
       'Niente pubblicità né statistiche. Stanze, nomi e chat restano su Firebase, leggibili solo da chi è nella stanza.',
-      'Non avvisa un iPhone che non l\'ha aggiunta alla Home. La regola è di Apple, non mia.',
+      'Non avvisa un iPhone che non l\'ha aggiunta alla schermata Home. La regola è di Apple, non mia.',
     ],
     lobbyKicker: "La sala d'attesa",
     lobbyTitle: ['Tutti dentro,', 'una squadra a testa.'],
@@ -95,21 +95,21 @@ const c = {
     phoneLead: "Drafta si installa come un'app, e quando tocca a te arriva una notifica anche col telefono in tasca. Chi si addormenta su una scelta riceve un sollecito dagli altri. Un pannello alla volta: giocatori, squadre, chat, cronologia.",
     phoneAlt: 'Drafta su tre telefoni: la lista dei giocatori liberi, le rose delle squadre, la chat',
     howKicker: 'Come funziona',
-    howTitle: ['Una stanza,', 'tutti sulla stessa pagina.'],
+    howTitle: ['Una stanza,', 'lo stesso schermo per tutti.'],
     howLead: "Ogni asta è un solo documento su Firestore che tutti i telefoni ascoltano. Una scelta è una scrittura, e in un attimo è su tutti gli schermi.",
     steps: [
       { t: 'La stanza', d: "La crea l'host, la legge solo chi è entrato con la password giusta. Le regole le controlla Firebase, non la pagina." },
-      { t: 'I turni', d: 'La squadra di turno sempre per prima. Le squadre complete si saltano, la lista mostra solo chi si può ancora prendere, e l\'ordine dei ruoli si rispetta.' },
+      { t: 'I turni', d: 'La squadra di turno è sempre la prima. Le squadre complete si saltano, la lista mostra solo chi si può ancora prendere, e l\'ordine dei ruoli viene rispettato.' },
       { t: 'Il timer', d: 'Da un minuto a quattro ore. A zero il giocatore libero più caro nel ruolo che serve va alla squadra, e si va avanti.' },
-      { t: 'La fine', d: 'La chiamata più cara, l\'affare, una scheda per squadra con la spesa per ruolo. Si copia, si manda per email, si esportano le rose.' },
+      { t: 'La fine', d: 'La chiamata più cara, l\'affare migliore, una scheda per squadra con la spesa per ruolo. Si copia, si manda per email, si esportano le rose.' },
     ],
     summaryAlt: 'La fine di un\'asta in Drafta: i momenti salienti e una scheda per squadra, in ordine di valore della rosa',
     privacyTitle: 'Cosa salva',
-    privacy: 'Il tuo nome di Google, le stanze in cui sei, la chat, e un token perché il telefono possa ricevere le notifiche. Tutto su Firebase, leggibile solo da chi è nella tua stanza. Niente pubblicità, niente statistiche, niente venduto. Elimini la stanza e sparisce.',
+    privacy: 'Il tuo nome di Google, le stanze in cui sei, la chat, e un token perché il telefono possa ricevere le notifiche. Tutto su Firebase, leggibile solo da chi è nella tua stanza. Niente pubblicità, niente statistiche, nessun dato venduto. Elimini la stanza e sparisce.',
     firstTitle: "La sera dell'asta",
-    first: "Ognuno apre drafta-dm.github.io sul telefono, la aggiunge alla Home, accede con Google e consente le notifiche. L'host crea la stanza, manda il link, assegna le squadre e avvia. Fine.",
+    first: "Ognuno apre drafta-dm.github.io sul telefono, la aggiunge alla Home, accede con Google e consente le notifiche. L'host crea la stanza, manda il link, assegna le squadre e avvia. Tutto qui.",
     coffeeTitle: ["Ti ha salvato la sera dell'asta", 'da un foglio Excel?'],
-    coffeeText: 'Drafta è gratis e resta gratis. Se la tua lega ci ha fatto l\'asta, un caffè su Ko-fi è il modo in cui nasce la prossima app.',
+    coffeeText: 'Drafta è gratis e resta gratis. Se la tua lega ci ha fatto l\'asta, un caffè su Ko-fi aiuta a far nascere la prossima app.',
     coffeeBtn: 'Offrimi un caffè',
   },
 }[lang];
@@ -119,7 +119,7 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
 <Layout lang={lang} title="Drafta" description={c.description} path="/apps/drafta/" image="/og-drafta.png">
   <!-- HERO -->
   <section class="relative isolate overflow-hidden">
-    <div aria-hidden="true" class="pointer-events-none absolute right-[-10%] top-[10%] -z-10 h-[40rem] w-[40rem] rounded-full bg-[#15803d]/25 blur-[150px]"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(#000_60%,transparent)]"><div class="absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-[#15803d]/25 blur-[150px]"></div></div>
     <div class="wrap grid items-center gap-12 pb-16 pt-40 lg:grid-cols-[1.3fr_1fr]">
       <div>
         <p class="kicker blur-word">{c.kicker}</p>
@@ -129,13 +129,13 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
         </p>
         <div class="blur-word mt-10 flex flex-wrap gap-3" style="--i:5">
           <a href={APP} target="_blank" rel="noopener" class="btn btn-primary"><Shirt />{c.open}<ArrowUpRight /></a>
-          <a href={REPO} target="_blank" rel="noopener" class="btn btn-ghost"><img src="/logos/github.svg" alt="" width="16" height="16" class="size-4 invert" />{c.source}</a>
+          <a href={REPO} target="_blank" rel="noopener" class="btn btn-ghost"><img src="/logos/github.svg" alt="" width="16" height="16" class="size-4" />{c.source}</a>
         </div>
         <p class="blur-word mt-5 text-sm text-faint" style="--i:6">{c.meta}</p>
       </div>
       <div class="blur-word relative mx-auto" style="--i:3">
         <div aria-hidden="true" class="absolute inset-8 rounded-[30%] bg-[#15803d] opacity-60 blur-3xl"></div>
-        <img src="/assets/icons/apps/drafta.svg" alt="Drafta icon" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
+        <img src="/assets/icons/apps/drafta.svg" alt="" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
       </div>
     </div>
   </section>

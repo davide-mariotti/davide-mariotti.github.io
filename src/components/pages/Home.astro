@@ -26,7 +26,7 @@ const c = {
     vigil: { title: 'Vigil', text: 'Temperatures, fans and power draw of your PC, from the tray. And the fans do what you say: Auto, Fixed, or a curve you drag.', cta: 'Discover Vigil' },
     sentinel: { title: 'Sentinel', text: 'Keeps your Windows PC awake. Lunch break, battery alerts, zero internet.', cta: 'Discover Sentinel' },
     money: { title: 'Money', text: 'Bank statements, bills and payslips read on your own PC: every expense sorted, and charts that show where the money goes.', cta: 'Discover Money', dev: 'in development' },
-    drafta: { title: 'Drafta', text: 'Your fantasy football draft, live and in turns, from everyone\'s phone. A notification when it\'s your pick.', cta: 'Discover Drafta' },
+    drafta: { title: 'Drafta', text: 'Your fantasy football draft, live and turn by turn, from everyone\'s phone. A notification when it\'s your pick.', cta: 'Discover Drafta' },
     hush: { title: 'Hush', text: 'One key switches your microphone off in every app, and it tells you who is listening and who is watching.', cta: 'Discover Hush' },
     hoard: { title: 'Hoard', text: 'What fills your disk, on a map: every folder a tile as big as the space it takes, coloured by kind of file. And a tray icon that speaks up when a drive runs low.', cta: 'Discover Hoard' },
     tools: { title: `${TOOLS.length} browser tools`, text: 'Passwords, colours, contrast, images, SEO, JSON, regex, weather. Small things that save five minutes a day.', cta: 'Open the toolbox' },
@@ -57,15 +57,15 @@ const c = {
     where: 'San Miniato, Toscana',
     click: 'Clicca dove vuoi',
     stack: 'Gli attrezzi del mestiere',
-    workKicker: 'Lavori scelti',
+    workKicker: 'Lavori selezionati',
     workTitle: ['Cose che ho fatto', 'perché mi servivano'],
-    vigil: { title: 'Vigil', text: 'Temperature, ventole e consumi del tuo PC, dalla tray. E le ventole fanno quello che dici tu: Auto, Fisso, o una curva che trascini.', cta: 'Scopri Vigil' },
+    vigil: { title: 'Vigil', text: 'Temperature, ventole e consumi del tuo PC, dalla tray. E le ventole fanno quello che dici tu: Auto, Fisso o una curva che trascini.', cta: 'Scopri Vigil' },
     sentinel: { title: 'Sentinel', text: 'Tiene sveglio il tuo PC Windows. Pausa pranzo, avvisi batteria, zero internet.', cta: 'Scopri Sentinel' },
-    money: { title: 'Money', text: 'Estratti conto, bollette e buste paga letti sul tuo PC: ogni spesa al suo posto, e grafici che ti fanno vedere dove vanno i soldi.', cta: 'Scopri Money', dev: 'in sviluppo' },
+    money: { title: 'Money', text: 'Estratti conto, bollette e buste paga, letti sul tuo PC: ogni spesa al suo posto e grafici che mostrano dove vanno i soldi.', cta: 'Scopri Money', dev: 'in sviluppo' },
     drafta: { title: 'Drafta', text: "L'asta del fantacalcio a turni e in diretta, dal telefono di tutti. Una notifica quando tocca a te.", cta: 'Scopri Drafta' },
-    hush: { title: 'Hush', text: 'Un tasto spegne il microfono in tutte le app, e ti dice chi ti sta ascoltando e chi ti sta guardando.', cta: 'Scopri Hush' },
+    hush: { title: 'Hush', text: 'Spegne il microfono in tutte le app con un tasto, e ti dice chi ti sta ascoltando e chi ti sta guardando.', cta: 'Scopri Hush' },
     hoard: { title: 'Hoard', text: 'Cosa riempie il disco, su una mappa: ogni cartella un riquadro grande quanto lo spazio che occupa, colorato per tipo di file. E un\'icona nella tray che ti avvisa quando un disco si riempie.', cta: 'Scopri Hoard' },
-    tools: { title: `${TOOLS.length} strumenti nel browser`, text: 'Password, colori, contrasti, immagini, SEO, JSON, regex, meteo. Piccole cose che fanno risparmiare cinque minuti al giorno.', cta: 'Apri la cassetta' },
+    tools: { title: `${TOOLS.length} strumenti nel browser`, text: 'Password, colori, contrasti, immagini, SEO, JSON, regex, meteo. Piccole cose che fanno risparmiare cinque minuti al giorno.', cta: 'Apri la cassetta degli attrezzi' },
     games: { title: 'La sala giochi', text: 'Snake, Maze, Jump, War Run, un Wordle in italiano e qualche gioco da serata.', cta: 'Gioca' },
     lupo: { title: 'Lupo Solitario', text: 'I librogame, giocabili nel browser: dadi, inventario e salvataggi compresi.', cta: "Inizia l'avventura" },
     site: { title: 'Questo sito', text: 'Astro, Tailwind e un campo di caratteri in WebGL. Torna su e cliccaci sopra.', cta: 'Torna su' },
@@ -78,8 +78,8 @@ const c = {
     ],
     aboutKicker: 'Chi sono',
     about: ['Niente laurea. Quasi dieci anni di lavoro, corsi all\'IED e alla SSTI di Firenze,', 'e tutto il resto imparato costruendo cose, rompendole e ricostruendole.'],
-    aboutCta: 'Di più su di me',
-    contactTitle: ['Hai un progetto,', 'un bug, o un caffè da offrire?'],
+    aboutCta: 'Scopri di più',
+    contactTitle: ['Hai un progetto,', 'un bug o un caffè da offrire?'],
     write: 'Scrivimi',
     coffee: 'Offrimi un caffè',
   },
@@ -107,9 +107,10 @@ const name = ['Davide', 'Mariotti'];
         </h1>
 
         <p class="mt-7 max-w-2xl text-[clamp(1.25rem,2.6vw,2rem)] leading-snug tracking-tight text-muted">
-          <span class="blur-word" style="--i:4">{c.sub[0]}</span>{' '}
-          <span class="blur-word serif text-ink" style="--i:5">{c.sub[1]}</span>{' '}
-          <span class="blur-word" style="--i:6">{c.sub[2]}</span>{' '}
+          <!-- the long halves stay inline so a wrapped line keeps its serif ending next to it (they fade in without the rise) -->
+          <span class="blur-word inline" style="--i:4">{c.sub[0]}</span>{' '}
+          <span class="blur-word serif text-ink" style="--i:5">{c.sub[1]}</span><br />
+          <span class="blur-word inline" style="--i:6">{c.sub[2]}</span>{' '}
           <span class="blur-word serif grad" style="--i:7">{c.sub[3]}</span>
         </p>
 
@@ -119,7 +120,7 @@ const name = ['Davide', 'Mariotti'];
         </div>
 
         <div class="blur-word absolute inset-x-0 bottom-8" style="--i:10">
-          <div class="wrap flex items-end justify-between">
+          <div class="flex items-end justify-between">
             <p class="kicker">{c.where} <span class="text-faint">· 43.68°N 10.85°E</span></p>
             <p class="kicker hidden items-center gap-2 sm:flex"><MousePointerClick class="size-4 text-accent" />{c.click}</p>
           </div>

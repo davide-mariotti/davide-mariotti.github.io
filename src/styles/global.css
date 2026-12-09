@@ -41,6 +41,9 @@
   }
   html, body { overflow-x: clip; }
   body { min-height: 100svh; }
+  /* no word left alone on the last line of a title or a paragraph */
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, figcaption { text-wrap: pretty; }
   ::selection { background: var(--color-accent); color: var(--color-bg); }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
   /* Tailwind 4 leaves buttons with the arrow cursor: everything clickable gets the hand */

@@ -65,7 +65,7 @@ const c = {
   it: {
     description: 'Sentinel tiene sveglio il tuo PC Windows. Una piccola app nella tray, senza installazione, senza internet. Cosa fa, cosa non fa, come funziona.',
     kicker: 'App per Windows · v3.0.0',
-    tagline: ['Tiene sveglio il tuo PC Windows.', 'Tutto qui, questa è l\'app.'],
+    tagline: ['Tiene sveglio il tuo PC Windows.', 'Fa solo questo, e lo fa bene.'],
     download: 'Scarica (1,4 MB)',
     portable: 'Portable (zip)',
     source: 'Codice sorgente',
@@ -76,7 +76,7 @@ const c = {
       'Evita che Teams, Slack e compagnia ti segnino "assente" mentre leggi un documento lungo senza toccare niente.',
       'Va in pausa pranzo, se vuoi: in una fascia oraria a tua scelta il PC è libero di dormire.',
       'Quando blocchi il PC lo schermo si può spegnere, ma download e build vanno avanti.',
-      'Avvisi batteria per i portatili, se li accendi: stacca al X%, attacca al Y%.',
+      'Avvisi batteria per i portatili, se li attivi: quando staccare il caricatore e quando riattaccarlo, alle percentuali che scegli.',
       'Si avvia con Windows se glielo chiedi, in silenzio, e parla italiano o inglese.',
     ],
     doesntList: [
@@ -91,8 +91,8 @@ const c = {
     howTitle: ['Due cose che Windows guarda,', 'tre volte al minuto.'],
     howLead: 'Windows decide di andare in standby controllando se qualche programma gli ha chiesto di restare sveglio, e da quanto non tocchi mouse o tastiera. Sentinel si occupa di tutte e due.',
     steps: [
-      { t: 'È ora di pranzo?', d: 'Ogni 20 secondi Sentinel guarda la pausa programmata. Dentro la fascia lascia perdere del tutto e Windows fa quello che farebbe di solito.' },
-      { t: 'Resta sveglio, per favore', d: 'Chiede a Windows di tenere acceso sistema e schermo, con la stessa chiamata ufficiale dei lettori video (SetThreadExecutionState). Con il PC bloccato chiede solo il sistema, così lo schermo riposa.' },
+      { t: 'È ora di pranzo?', d: 'Ogni 20 secondi Sentinel controlla la pausa programmata. Dentro la fascia si fa da parte e Windows fa quello che farebbe di solito.' },
+      { t: 'Resta sveglio, per favore', d: 'Chiede a Windows di tenere accesi sistema e schermo, con la stessa chiamata ufficiale dei lettori video (SetThreadExecutionState). Con il PC bloccato lo chiede solo per il sistema, così lo schermo può spegnersi.' },
       { t: 'Un movimento di zero pixel', d: 'Se mouse e tastiera sono fermi da 30 secondi, manda un movimento del mouse di zero pixel. Il puntatore resta dov\'è e nessun programma riceve niente, ma i contatori di inattività ripartono da zero.' },
     ],
     trayTitle: 'Uno sguardo alla tray',
@@ -111,7 +111,7 @@ const c = {
     firstTitle: 'Primo avvio',
     first: 'Metti Sentinel.exe in una cartella che non sposti, non in Download, e fai doppio clic. SmartScreen potrebbe lamentarsi perché l\'exe non è firmato: Ulteriori informazioni, poi Esegui comunque. Il certificato per firmarlo costa più di tutti i caffè che questa app ha guadagnato finora, il che ci porta al prossimo riquadro. Non vuoi lasciare tracce? Lo zip portable tiene le impostazioni in Sentinel.ini accanto all\'exe e non tocca mai il registro, quindi non parte nemmeno con Windows.',
     coffeeTitle: ['Ti ha salvato la', 'presentazione?'],
-    coffeeText: 'Sentinel è gratis e resta gratis. Se ti ha risparmiato un "sembri assente" o uno screensaver davanti a un cliente, un caffè su Ko-fi è il modo in cui nasce la prossima app.',
+    coffeeText: 'Sentinel è gratis e resta gratis. Se ti ha risparmiato un "sembri assente" o uno screensaver davanti a un cliente, un caffè su Ko-fi aiuta a far nascere la prossima app.',
     coffeeBtn: 'Offrimi un caffè',
   },
 }[lang];
@@ -121,7 +121,7 @@ const settingIcons = [Eye, Power, Moon, BatteryExclamationPoint];
 <Layout lang={lang} title="Sentinel" description={c.description} path="/apps/sentinel/" image="/og-sentinel.png">
   <!-- HERO -->
   <section class="relative isolate overflow-hidden">
-    <div aria-hidden="true" class="pointer-events-none absolute right-[-10%] top-[10%] -z-10 h-[40rem] w-[40rem] rounded-full bg-[#0e7490]/25 blur-[150px]"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(#000_60%,transparent)]"><div class="absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-[#0e7490]/25 blur-[150px]"></div></div>
     <div class="wrap grid items-center gap-12 pb-24 pt-40 lg:grid-cols-[1.3fr_1fr]">
       <div>
         <p class="kicker blur-word">{c.kicker}</p>
@@ -138,7 +138,7 @@ const settingIcons = [Eye, Power, Moon, BatteryExclamationPoint];
       </div>
       <div class="blur-word relative mx-auto" style="--i:3">
         <div aria-hidden="true" class="absolute inset-8 rounded-[30%] bg-[#0e7490] opacity-60 blur-3xl"></div>
-        <img src="/assets/icons/apps/sentinel.svg" alt="Sentinel icon" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
+        <img src="/assets/icons/apps/sentinel.svg" alt="" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
       </div>
     </div>
   </section>

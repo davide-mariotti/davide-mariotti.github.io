@@ -21,7 +21,7 @@ const other = otherLang(lang);
       <Logo class="h-7 w-auto text-ink" />
     </a>
 
-    <nav class="hidden md:block" aria-label="Main">
+    <nav class="hidden md:block" aria-label={t.mainNav}>
       <ul class="flex items-center gap-1 rounded-full border border-line bg-white/[0.03] p-1 backdrop-blur-md">
         {links.map((l) => (
           <li>
@@ -37,7 +37,7 @@ const other = otherLang(lang);
       <a href={localize(other, alt)} hreflang={other} lang={other} class="kicker transition-colors hover:text-ink" title={t.switchTo}>
         {other.toUpperCase()}
       </a>
-      <a href={localize(lang, '/contact/')} class="btn btn-primary !py-2 !text-sm">
+      <a href={localize(lang, '/contact/')} class="btn btn-primary !py-2 !text-sm" aria-current={path.startsWith('/contact') ? 'page' : undefined}>
         {t.nav.contact}<ArrowUpRight />
       </a>
     </div>
@@ -52,7 +52,7 @@ const other = otherLang(lang);
       {[...links, { href: localize(lang, '/contact/'), label: t.nav.contact, key: '/contact' }].map((l, i) => (
         <li style={`--i:${i}`}><a href={l.href} class:list={['block py-2 text-4xl font-semibold tracking-tight', path.startsWith(l.key) && 'text-accent']} aria-current={path.startsWith(l.key) ? 'page' : undefined}>{l.label}</a></li>
       ))}
-      <li style="--i:5" class="pt-6"><a href={localize(other, alt)} hreflang={other} class="kicker">{t.switchTo}</a></li>
+      <li style="--i:5" class="pt-6"><a href={localize(other, alt)} hreflang={other} lang={other} class="kicker">{t.switchTo}</a></li>
     </ul>
   </div>
 </header>

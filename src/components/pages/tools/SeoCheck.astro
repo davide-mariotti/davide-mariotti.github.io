@@ -57,7 +57,7 @@ const c = {
     go: 'Controlla la pagina', empty: 'Prima incolla il sorgente di una pagina.',
     preview: 'Su Google, più o meno', noTitle: '(senza titolo)', noDesc: '(senza descrizione: Google prenderà un pezzo di testo dalla pagina)',
     summary: '{fail} da sistemare · {warn} da migliorare · {pass} a posto',
-    status: { pass: 'A posto', warn: 'Migliorare', fail: 'Sistemare', info: 'Info' },
+    status: { pass: 'A posto', warn: 'Da migliorare', fail: 'Da sistemare', info: 'Info' },
     m: {
       title: { label: 'Titolo', ok: '{n} caratteri: ci sta in un risultato di Google.', short: '{n} caratteri: un po\' corto, meglio tra 30 e 60.', long: '{n} caratteri: Google probabilmente lo taglia intorno ai 60.', missing: 'Manca. Ogni pagina ha bisogno di un <title>.' },
       description: { label: 'Meta description', ok: '{n} caratteri: lunghezza giusta.', short: '{n} caratteri: corta, meglio tra 70 e 160.', long: '{n} caratteri: Google probabilmente la taglia intorno ai 160.', missing: 'Manca: Google prenderà un pezzo del testo della pagina.' },
@@ -77,13 +77,13 @@ const c = {
       'Controlla lunghezza di titolo e descrizione, h1, ordine dei titoli, lingua, viewport, canonical e robots.',
       'Trova immagini senza testo alternativo, link senza niente da leggere, tag Open Graph e JSON-LD rotto.',
       'Mostra più o meno come apparirebbe la pagina nei risultati di Google.',
-      'Dice cosa sistemare prima: il rosso blocca l\'indicizzazione o sembra rotto, il giallo vale la pena migliorarlo.',
+      'Dice cosa sistemare prima: il rosso blocca l\'indicizzazione o sembra rotto, il giallo segnala cosa vale la pena migliorare.',
     ],
     doesnt: [
       'Non scarica la pagina al posto tuo e non invia l\'HTML da nessuna parte. Lo legge il tuo browser, e nessuno script al suo interno viene eseguito.',
       'Non conosce posizionamento, backlink o parole chiave. Per quelli servono Search Console e tempo.',
       'Non vede quello che JavaScript aggiunge dopo il caricamento. Salva la pagina con Ctrl+S e carica il file .html per controllare la versione finale.',
-      'Non promette la prima pagina di Google. Nessuno onesto può.',
+      'Non promette la prima pagina di Google. Chi te la promette non è onesto.',
     ],
   },
 }[lang];

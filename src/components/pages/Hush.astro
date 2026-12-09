@@ -22,7 +22,7 @@ const c = {
     shotAlt: 'Hush\'s window: the microphone is on and Microsoft Teams is listening, with who hears you and who sees you right now',
     does: 'What it does', doesnt: "What it doesn't",
     doesList: [
-      'Win+Shift+Q switches the microphone off in Teams, Meet, Zoom, Discord and the browser at once. Again, and it\'s back.',
+      'Win+Shift+Q switches the microphone off in Teams, Meet, Zoom, Discord and the browser at once. Press it again and it\'s back.',
       'One click on the tray icon does the same. Ochre: on. Green: an app is listening. Red: off.',
       'A small notice in the middle of the screen says "Microphone off", so you know without looking for the tray.',
       'Shows who hears you and who sees you right now, and which apps used microphone and webcam in the last 30 days.',
@@ -72,12 +72,12 @@ const c = {
     shotAlt: 'La finestra di Hush: il microfono è acceso e Microsoft Teams lo sta usando, con chi ti sente e chi ti vede in questo momento',
     does: 'Cosa fa', doesnt: 'Cosa non fa',
     doesList: [
-      'Win+Shift+Q spegne il microfono in Teams, Meet, Zoom, Discord e nel browser, tutti insieme. Di nuovo, e torna acceso.',
+      'Win+Shift+Q spegne il microfono in Teams, Meet, Zoom, Discord e nel browser, tutti insieme. Lo ripremi e si riaccende.',
       'Un clic sull\'icona nella tray fa lo stesso. Ocra: acceso. Verde: un\'app ti sta ascoltando. Rosso: spento.',
-      'Un piccolo avviso in mezzo allo schermo scrive "Microfono spento", così lo sai senza cercare la tray.',
+      'Un piccolo avviso al centro dello schermo dice "Microfono spento", così lo sai senza cercare la tray.',
       'Ti fa vedere chi ti sente e chi ti vede adesso, e quali app hanno usato microfono e webcam negli ultimi 30 giorni.',
-      'Spegne tutti i microfoni che hai. Uno collegato mentre sono spenti viene spento anche lui.',
-      'Ti chiede prima di chiudersi con il microfono spento: Windows lo terrebbe muto per la chiamata di domani.',
+      'Spegne tutti i microfoni che hai. Se ne colleghi uno mentre sono spenti, si spegne anche quello.',
+      'Ti chiede conferma prima di chiudersi con il microfono spento: Windows lo lascerebbe muto anche per la chiamata di domani.',
     ],
     doesntList: [
       'Non spegne la webcam: Windows non lo permette senza un driver. Ti dice chi la sta usando. Al resto pensa un pezzo di nastro adesivo.',
@@ -85,12 +85,12 @@ const c = {
       'Non spia la tastiera. Il tasto è registrato in Windows, a Hush arriva quella combinazione e nient\'altro.',
       'Non silenzia le singole app. È il microfono a spegnersi, per tutti.',
       'Non si collega a internet. Niente telemetria, niente aggiornamenti automatici, niente account, niente permessi di amministratore.',
-      'Non gira su macOS, Linux, né su Windows a 32 bit.',
+      'Non gira su macOS, su Linux né su Windows a 32 bit.',
     ],
     keyKicker: 'Il tasto',
     keyTitle: ['Win+Shift+Q.', 'Ovunque.'],
     keyLead: 'In una chiamata a schermo intero, in un gioco, in mezzo a un foglio Excel: il tasto funziona ovunque tu sia, e un avviso ti dice cos\'è successo. Q come quiet. Lo usa già un\'altra app? Scegline un altro: qualsiasi modificatore con una lettera, un numero o un tasto F, e F13-F24 o Pausa anche da soli.',
-    trayTitle: 'La tray ti dice com\'è la situazione',
+    trayTitle: 'La tray ti dice come stanno le cose',
     tray: [['hush.svg', 'Acceso, nessuno lo usa'], ['hush-live.svg', 'Acceso, un\'app ti sta ascoltando'], ['hush-off.svg', 'Spento, per tutte le app']],
     settingsAlt: 'Le impostazioni di Hush: avvio con Windows, il tasto con i suoi modificatori, l\'avviso a schermo',
     whoKicker: 'Chi ti ascolta',
@@ -102,24 +102,24 @@ const c = {
     steps: [
       { t: 'L\'interruttore di Windows', d: 'Core Audio, lo stesso interruttore di Impostazioni › Sistema › Audio › Input, su ogni microfono attivo. Le app ricevono silenzio finché non lo riaccendi.' },
       { t: 'Un tasto, non un hook', d: 'RegisterHotKey: Windows avvisa Hush di una combinazione e di nient\'altro. Niente hook della tastiera, niente da installare.' },
-      { t: 'I registri di Windows', d: 'Chi usa microfono e webcam viene dai registri dietro l\'icona della privacy di Windows nella tray. Un\'app che ha iniziato e non ha finito lo sta usando adesso.' },
-      { t: 'Anche i microfoni nuovi', d: 'Uno collegato mentre sono tutti spenti viene spento. Uno riacceso dalle impostazioni di Windows resta acceso, e la tray torna ocra.' },
+      { t: 'Lo storico di Windows', d: 'Chi usa microfono e webcam lo sa già Windows: è lo storico dietro la sua icona della privacy nella tray. Un\'app che ha iniziato e non ha ancora finito lo sta usando adesso.' },
+      { t: 'Anche i microfoni nuovi', d: 'Se ne colleghi uno mentre sono tutti spenti, viene spento. Se ne riaccendi uno dalle impostazioni di Windows, resta acceso e la tray torna ocra.' },
     ],
     firstTitle: 'Primo avvio',
-    first: 'Metti Hush.exe in una cartella che non sposti e fai doppio clic. SmartScreen potrebbe lamentarsi perché l\'exe non è firmato: Ulteriori informazioni, poi Esegui comunque. Poi apri le impostazioni e attiva Avvia con Windows: il tasto funziona solo mentre Hush è acceso. Non vuoi lasciare tracce? Lo zip portable tiene le impostazioni in Hush.ini accanto all\'exe e non tocca mai il registro.',
+    first: 'Metti Hush.exe in una cartella che non sposti e fai doppio clic. SmartScreen potrebbe lamentarsi perché l\'exe non è firmato: Ulteriori informazioni, poi Esegui comunque. Poi apri le impostazioni e attiva Avvia con Windows: il tasto funziona solo quando Hush è aperto. Non vuoi lasciare tracce? Lo zip portable tiene le impostazioni in Hush.ini accanto all\'exe e non tocca mai il registro.',
     coffeeTitle: ['Ti ha salvato da un', '"ma mi sentite tutti?"'],
-    coffeeText: 'Hush è gratis e resta gratis. Se ha tenuto privata una frase che doveva restarlo, un caffè su Ko-fi è il modo in cui nasce la prossima app.',
+    coffeeText: 'Hush è gratis e resta gratis. Se ha tenuto privata una frase che doveva restarlo, un caffè su Ko-fi aiuta a far nascere la prossima app.',
     coffeeBtn: 'Offrimi un caffè',
   },
 }[lang];
 const stepIcons = [MicOff, Keyboard, Ear, Plug];
 const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_rgb(0_0_0/0.9)]';
-const keys = ['Shift', 'Win', 'Q'];
+const keys = ['Win', 'Shift', 'Q'];
 ---
 <Layout lang={lang} title="Hush" description={c.description} path="/apps/hush/" image="/og-hush.png">
   <!-- HERO -->
   <section class="relative isolate overflow-hidden">
-    <div aria-hidden="true" class="pointer-events-none absolute right-[-10%] top-[10%] -z-10 h-[40rem] w-[40rem] rounded-full bg-[#a16207]/25 blur-[150px]"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(#000_60%,transparent)]"><div class="absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-[#a16207]/25 blur-[150px]"></div></div>
     <div class="wrap grid items-center gap-12 pb-16 pt-40 lg:grid-cols-[1.3fr_1fr]">
       <div>
         <p class="kicker blur-word">{c.kicker}</p>
@@ -136,7 +136,7 @@ const keys = ['Shift', 'Win', 'Q'];
       </div>
       <div class="blur-word relative mx-auto" style="--i:3">
         <div aria-hidden="true" class="absolute inset-8 rounded-[30%] bg-[#a16207] opacity-60 blur-3xl"></div>
-        <img src="/assets/icons/apps/hush.svg" alt="Hush icon" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
+        <img src="/assets/icons/apps/hush.svg" alt="" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
       </div>
     </div>
   </section>
@@ -167,7 +167,6 @@ const keys = ['Shift', 'Win', 'Q'];
       <div class="grid gap-4">
         <div class="spot reveal flex flex-wrap items-center gap-3 p-8">
           {keys.map((k, i) => <>{i > 0 && <span class="text-faint">+</span>}<kbd class="grid min-w-14 place-items-center rounded-xl border border-b-4 border-line bg-surface-2 px-4 py-3 font-mono text-lg text-ink">{k}</kbd></>)}
-
         </div>
         <div class="spot reveal p-8" style="--d:90ms">
           <h3 class="text-xl font-semibold tracking-tight">{c.trayTitle}</h3>

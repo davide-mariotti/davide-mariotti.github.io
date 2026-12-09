@@ -77,7 +77,7 @@ const c = {
     does: 'Cosa fa', doesnt: 'Cosa non fa',
     doesList: [
       'Legge un disco intero: un disco di sistema con un milione di file in meno di un minuto su un NVMe, pochi secondi la seconda volta.',
-      'Te lo mostra come una mappa: ogni cartella e ogni file è un riquadro grande quanto lo spazio che occupa, colorato secondo cosa lo riempie.',
+      'Te lo mostra come una mappa: ogni cartella e ogni file è un riquadro grande quanto lo spazio che occupa, colorato in base a cosa lo riempie.',
       'Clic su una cartella per entrarci, tasto destro su qualsiasi cosa per vederla in Esplora file.',
       'Elenca i 50 file più grandi del disco, e cosa c\'è in ogni cartella diviso per tipo di file.',
       'Ti indica quello che di solito si può togliere: file temporanei, Download, Cestino, Windows.old, cache dei pacchetti, node_modules.',
@@ -88,35 +88,35 @@ const c = {
       'Non conta niente due volte: salta junction e collegamenti, i file di OneDrive solo online valgono zero.',
       'Non si tiene in memoria un milione di file: solo le cartelle, circa 50 MB per un disco di sistema pieno, liberati quando chiudi la finestra.',
       'Non si collega a internet. Niente telemetria, niente aggiornamenti automatici, niente account.',
-      'Non pretende i permessi di amministratore. Te li propone, per le cartelle chiuse agli utenti normali.',
-      'Non fa spazio da solo. Ti dice dove è finito; cosa buttare resta una decisione tua.',
+      'Non pretende i permessi di amministratore: te li propone solo per le cartelle chiuse agli utenti normali.',
+      'Non fa spazio da solo. Ti dice dove è finito lo spazio; cosa buttare lo decidi tu.',
     ],
     mapKicker: 'La mappa',
     mapTitle: ['Ogni riquadro grande quanto', 'lo spazio che occupa.'],
-    mapLead: 'Un elenco di cartelle ti dà dei numeri. Una mappa ti fa vedere al primo sguardo che metà del disco è un gioco. Le cartelle grandi si aprono per mostrare cosa c\'è dentro, il colore dice che tipo di file riempie ogni riquadro, e passandoci sopra leggi nome, dimensione e quota.',
+    mapLead: 'Un elenco di cartelle ti dà dei numeri. Una mappa ti fa vedere al primo sguardo che metà del disco è un gioco. Le cartelle grandi si aprono per mostrare cosa c\'è dentro, il colore dice che tipo di file riempie ogni riquadro, e passandoci sopra leggi nome, dimensione e percentuale.',
     mapAlt: 'Una cartella utente in Hoard: video, AppData, Download, immagini e progetti come riquadri, con le cartelle da guardare a destra',
     kinds: ['Video', 'Archivi e immagini disco', 'Immagini', 'Programmi e giochi', 'Audio', 'Codice e sviluppo', 'Documenti', 'Sistema, log e cache', 'Tutto il resto'],
     kindsNote: 'Otto colori da una palette controllata anche per chi non distingue bene i colori, il grigio per il resto. Il tipo lo dice l\'estensione.',
     howKicker: 'Come funziona',
-    howTitle: ['Veloce, leggero,', 'e sincero su quello che non vede.'],
+    howTitle: ['Veloce, leggero', 'e sincero su quello che non vede.'],
     howLead: 'Mentre legge vedi i contatori e le cartelle principali che crescono. Un milione di file sono un sacco di cartelle: Hoard ne legge sedici alla volta.',
     scanAlt: 'Hoard mentre legge il disco C: file, cartelle e gigabyte trovati fin lì, e le cartelle principali come barre che crescono',
     steps: [
       { t: 'Una chiamata per cartella', d: 'FindFirstFileEx consegna nome, dimensione e attributi di tutto quello che c\'è in una cartella in un colpo solo. Niente chiamate in più per ogni file, sedici cartelle alla volta.' },
       { t: 'Conta una volta sola', d: 'Junction e collegamenti simbolici li salta, così niente viene contato due volte e nessun collegamento lo fa girare in tondo. I file di OneDrive solo online valgono zero.' },
       { t: 'Tiene solo le cartelle', d: 'I file di una cartella li rilegge quando la apri: un disco di sistema pieno occupa circa 50 MB, e quello che vedi è aggiornato.' },
-      { t: 'Ti dice cosa manca', d: 'Quello che ha trovato contro quello che il disco dice di usare: la differenza sono punti di ripristino e cartelle chiuse. Riavviato come amministratore ne legge quasi tutte.' },
+      { t: 'Ti dice cosa manca', d: 'Confronta quello che ha trovato con lo spazio che il disco dice di usare: la differenza sono punti di ripristino e cartelle chiuse. Riavviato come amministratore ne legge quasi tutte.' },
     ],
     lookKicker: 'Da guardare',
     lookTitle: ['I soliti sospetti,', 'già trovati.'],
     lookLead: 'Cartelle che si riempiono da sole e che di solito si possono svuotare. Ognuna con una riga su cos\'è e su come si svuota, un pulsante per vederla sulla mappa e uno per aprirla in Esplora file.',
-    hogs: ['File temporanei', 'Download', 'Cestino', 'Windows.old', 'Crash dump', 'Cache di npm, Yarn, pip, NuGet, Gradle', 'Tutte le node_modules', 'File di ibernazione'],
+    hogs: ['File temporanei', 'Download', 'Cestino', 'Windows.old', 'Crash dump', 'Cache di npm, Yarn, pip, NuGet, Gradle', 'Tutte le cartelle node_modules', 'File di ibernazione'],
     trayTitle: 'Prima che il disco sia pieno',
     trayText: 'Nella tray Hoard tiene d\'occhio lo spazio libero, una volta al minuto. L\'icona di Hoard finché c\'è posto, la percentuale libera in arancione vicino al tuo limite e in rosso sotto, e un avviso quando un disco ci scende sotto (10% di base). Lo clicchi e Hoard si apre su quel disco.',
     firstTitle: 'Primo avvio',
     first: 'Metti Hoard.exe in una cartella che non sposti e fai doppio clic. SmartScreen potrebbe lamentarsi perché l\'exe non è firmato: Ulteriori informazioni, poi Esegui comunque. Scegli un disco. Per le cartelle chiuse agli utenti normali, Riavvia come amministratore: Hoard si riapre e rilegge lo stesso disco. Non vuoi lasciare tracce? Lo zip portable tiene le impostazioni in Hoard.ini accanto all\'exe e non tocca mai il registro.',
     coffeeTitle: ['Ti ha fatto ritrovare i 40 GB', 'di cui ti eri dimenticato?'],
-    coffeeText: 'Hoard è gratis e resta gratis. Se ti ha restituito il disco, un caffè su Ko-fi è il modo in cui nasce la prossima app.',
+    coffeeText: 'Hoard è gratis e resta gratis. Se ti ha restituito il disco, un caffè su Ko-fi aiuta a far nascere la prossima app.',
     coffeeBtn: 'Offrimi un caffè',
   },
 }[lang];
@@ -130,7 +130,7 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
 <Layout lang={lang} title="Hoard" description={c.description} path="/apps/hoard/" image="/og-hoard.png">
   <!-- HERO -->
   <section class="relative isolate overflow-hidden">
-    <div aria-hidden="true" class="pointer-events-none absolute right-[-10%] top-[10%] -z-10 h-[40rem] w-[40rem] rounded-full bg-[#be185d]/25 blur-[150px]"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(#000_60%,transparent)]"><div class="absolute right-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-[#be185d]/25 blur-[150px]"></div></div>
     <div class="wrap grid items-center gap-12 pb-16 pt-40 lg:grid-cols-[1.3fr_1fr]">
       <div>
         <p class="kicker blur-word">{c.kicker}</p>
@@ -147,7 +147,7 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
       </div>
       <div class="blur-word relative mx-auto" style="--i:3">
         <div aria-hidden="true" class="absolute inset-8 rounded-[30%] bg-[#be185d] opacity-60 blur-3xl"></div>
-        <img src="/assets/icons/apps/hoard.svg" alt="Hoard icon" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
+        <img src="/assets/icons/apps/hoard.svg" alt="" width="320" height="320" class="relative w-[min(320px,70vw)] drop-shadow-2xl" />
       </div>
     </div>
   </section>

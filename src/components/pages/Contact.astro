@@ -12,7 +12,7 @@ const c = {
     kicker: 'Contact',
     h: ['Let\'s talk.', 'I answer, promise.'],
     lead: 'A project, a collaboration, a bug in one of my apps, or just a hello. Write here and the message lands straight in my inbox.',
-    email: 'Your email',
+    email: 'Your email', emailPh: 'name@example.com',
     message: 'Message',
     placeholder: 'Hi Davide, ...',
     send: 'Send message',
@@ -25,8 +25,8 @@ const c = {
     description: 'Scrivi a Davide Mariotti: progetti, collaborazioni, bug trovati nelle sue app, o anche solo un saluto.',
     kicker: 'Contatti',
     h: ['Parliamone.', 'Rispondo, promesso.'],
-    lead: 'Un progetto, una collaborazione, un bug in una delle mie app, o anche solo un saluto. Scrivi qui e il messaggio arriva dritto nella mia casella.',
-    email: 'La tua email',
+    lead: 'Un progetto, una collaborazione, un bug in una delle mie app, o anche solo un saluto. Scrivi qui e il messaggio arriva dritto nella mia casella di posta.',
+    email: 'La tua email', emailPh: 'nome@esempio.it',
     message: 'Messaggio',
     placeholder: 'Ciao Davide, ...',
     send: 'Invia messaggio',
@@ -58,7 +58,7 @@ const field = 'w-full rounded-2xl border border-line bg-white/[0.03] px-5 py-4 t
       <input type="hidden" name="_subject" value={c.subject} />
       <label class="block">
         <span class="kicker">{c.email}</span>
-        <input type="email" name="_replyto" required autocomplete="email" placeholder="name@example.com" class={`${field} mt-3`} />
+        <input type="email" name="_replyto" required autocomplete="email" placeholder={c.emailPh} class={`${field} mt-3`} />
       </label>
       <label class="mt-6 block">
         <span class="kicker">{c.message}</span>

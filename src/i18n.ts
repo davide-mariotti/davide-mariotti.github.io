@@ -16,7 +16,7 @@ export const ui = {
     nav: { work: 'Work', apps: 'Apps', tools: 'Tools', games: 'Games', about: 'About', contact: "Let's talk" },
     skip: 'Skip to content',
     menu: 'Menu',
-    close: 'Close',
+    mainNav: 'Main',
     switchTo: 'Italiano',
     footer: {
       tagline: 'Front-end developer from San Miniato, Italy. Websites by day, small apps and games by night.',
@@ -30,7 +30,7 @@ export const ui = {
     nav: { work: 'Lavori', apps: 'App', tools: 'Strumenti', games: 'Giochi', about: 'Chi sono', contact: 'Parliamone' },
     skip: 'Vai al contenuto',
     menu: 'Menu',
-    close: 'Chiudi',
+    mainNav: 'Principale',
     switchTo: 'English',
     footer: {
       tagline: 'Front-end developer di San Miniato. Di giorno siti web, di sera piccole app e giochi.',
