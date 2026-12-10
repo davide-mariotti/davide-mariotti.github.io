@@ -1,22 +1,24 @@
 ---
-import { Download, Check, X, FileText, ShieldCheck, FolderOpen, Tags, Lock, Coffee, ArrowUpRight, Upload, Zap, Wallet } from '@lucide/astro';
+import { Download, Check, X, Usb, FileText, ShieldCheck, FolderOpen, Tags, Lock, Coffee, ArrowUpRight, Upload, Zap, Wallet } from '@lucide/astro';
 import Layout from '../../layouts/Layout.astro';
 import { SOCIAL, type Lang } from '../../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const ZIP = 'https://github.com/davide-mariotti/Money/archive/refs/heads/main.zip';
+const EXE = 'https://github.com/davide-mariotti/Money/releases/latest/download/Money.exe';
+const ZIP = 'https://github.com/davide-mariotti/Money/releases/latest/download/Money-portable.zip';
 const REPO = 'https://github.com/davide-mariotti/Money';
 const img = (name: string) => `/assets/img/money/${name}-${lang}.webp`;
 
 const c = {
   en: {
     description: 'Money reads your bank statements, bills and payslips on your own PC, sorts every expense into categories and shows where the money goes. Free, open source, nothing leaves your PC.',
-    kicker: 'Windows · open source · in development',
+    kicker: 'Windows app · v0.2.0',
     tagline: ['Statements, bills and payslips,', 'all in one place.'],
-    download: 'Download (zip)',
+    download: 'Download (74 MB)',
+    portable: 'Portable (zip)',
     source: 'Source code',
-    meta: 'Windows · Python 3.12+ · free, MIT license · interface in Italian',
+    meta: 'Windows 10 and 11, 64-bit · nothing to install · free, MIT license · interface in Italian',
     shotAlt: 'Money\'s overview: spending, income and savings of the month, the last 12 months as a chart, where the money goes by category',
     does: 'What it does', doesnt: "What it doesn't",
     doesList: [
@@ -29,10 +31,10 @@ const c = {
     ],
     doesntList: [
       'Connect to your bank. No credentials, no open banking: you download the statements, Money reads them.',
-      'Send your data anywhere. No cloud, no account, no telemetry, the page reachable only from your PC.',
+      'Send your data anywhere. No cloud, no account, no telemetry, no server, not even a local one.',
       'Read every bank in the world. For now Nexi, Crédit Agricole, Hype, Revolut, PayPal, Eni Plenitude, Acque SpA, Zucchetti.',
       'Speak English yet: the interface is in Italian.',
-      'Install in one click yet: today it runs on Python. A Windows app of its own is on its way.',
+      'Need Python or a browser. It\'s one exe with a window of its own, and no port open.',
       'Give financial advice. It tells you where the money went; getting it back is up to you.',
     ],
     limitsKicker: 'Where the money goes',
@@ -49,8 +51,7 @@ const c = {
     billsAlt: 'Home and bills: utilities month by month, year by year, payments, consumption and the real unit price',
     howKicker: 'How it works',
     howTitle: ['Drop the files,', 'Money does the rest.'],
-    howLead: 'The new window, on its way as a Windows app, does just this: you drop statements, bills and payslips, it tells you what it read.',
-    windowAlt: 'Money\'s new window: drop your files, and each one comes back read, filed, a duplicate or unknown',
+    howLead: 'Drag statements, bills and payslips onto the window, or leave them in the data folder: Money reads them and tells you what it read. On the overview a checklist shows what is still missing to cover last month: the card statement, the payslip, the bill that should have arrived.',
     steps: [
       { t: 'Recognised', d: 'Each document is recognised from its text, not from its name: a Nexi statement, a bank CSV, an electricity bill, a payslip.' },
       { t: 'Checked', d: 'The movements must add up to the printed total and the balances must follow. If something doesn\'t add up, the file stays out and you\'re told why.' },
@@ -59,20 +60,21 @@ const c = {
     ],
     formats: 'Reads today',
     privacyTitle: 'Nothing leaves your PC',
-    privacy: 'Statements are about as private as it gets. Money runs on your PC, the page answers only to your PC, Streamlit\'s telemetry is off, and there is no account and no bank login. The one optional exception is yours to set up: a copy of the PDFs and a backup on your own Google Drive.',
+    privacy: 'Statements are about as private as it gets. Money runs on your PC in a window of its own: no server, not even a local one, no open port, no account and no bank login. The one optional exception is yours to set up: a copy of the PDFs and a backup on your own Google Drive.',
     firstTitle: 'First run',
-    first: 'Install Python 3.12 or newer, ticking Add python.exe to PATH. Download the code and unzip it in a folder that stays put. Double-click Money.bat: the first time it installs what it needs, a few minutes, then the browser opens on Money. Put your files in data\\nuovi or drag them into Importa.',
+    first: 'Download Money.exe and double-click it. The exe isn\'t signed: the first time Windows may complain, More info, then Run anyway. Your data goes in %LOCALAPPDATA%\\Money; with the portable zip it stays in a data folder next to the exe. Then drag your files onto the window.',
     coffeeTitle: ['Did it find the subscription', 'you\'d forgotten about?'],
     coffeeText: 'Money is free and stays free. If it showed you where the money goes, a coffee on Ko-fi is how the next app gets written.',
     coffeeBtn: 'Buy me a coffee',
   },
   it: {
     description: 'Money legge estratti conto, bollette e buste paga sul tuo PC, smista ogni spesa in categorie e ti fa vedere dove vanno i soldi. Gratis, open source, niente esce dal tuo PC.',
-    kicker: 'Windows · open source · in sviluppo',
+    kicker: 'App per Windows · v0.2.0',
     tagline: ['Estratti, bollette e buste paga,', 'messi in fila.'],
-    download: 'Scarica (zip)',
+    download: 'Scarica (74 MB)',
+    portable: 'Portable (zip)',
     source: 'Codice sorgente',
-    meta: 'Windows · Python 3.12+ · gratis, licenza MIT · interfaccia in italiano',
+    meta: 'Windows 10 e 11 a 64 bit · niente da installare · gratis, licenza MIT · interfaccia in italiano',
     shotAlt: 'La panoramica di Money: uscite, entrate e risparmio del mese, gli ultimi 12 mesi in un grafico, dove vanno i soldi per categoria',
     does: 'Cosa fa', doesnt: 'Cosa non fa',
     doesList: [
@@ -85,10 +87,10 @@ const c = {
     ],
     doesntList: [
       'Non si collega alla banca. Niente credenziali, niente open banking: gli estratti li scarichi tu, Money li legge.',
-      'Non manda i tuoi dati da nessuna parte. Niente cloud, niente account, niente telemetria, la pagina raggiungibile solo dal tuo PC.',
+      'Non manda i tuoi dati da nessuna parte. Niente cloud, niente account, niente telemetria, niente server, nemmeno locale.',
       'Non legge tutte le banche del mondo. Per ora Nexi, Crédit Agricole, Hype, Revolut, PayPal, Eni Plenitude, Acque SpA, Zucchetti.',
       'Non parla ancora inglese: l\'interfaccia è in italiano.',
-      'Non si installa ancora con un clic: oggi gira con Python. Un\'app per Windows tutta sua è in arrivo.',
+      'Non ti chiede Python né il browser. È un exe con la sua finestra, e nessuna porta aperta.',
       'Non dà consigli finanziari. Ti dice dove sono finiti i soldi; riprenderli tocca a te.',
     ],
     limitsKicker: 'Dove vanno i soldi',
@@ -105,8 +107,7 @@ const c = {
     billsAlt: 'Casa e bollette: utenze mese per mese, anno per anno, pagamenti, consumi e prezzo vero per unità',
     howKicker: 'Come funziona',
     howTitle: ['Trascini i file,', 'Money fa il resto.'],
-    howLead: 'La finestra nuova, in arrivo come app per Windows, fa proprio questo: trascini estratti, bollette e buste paga, lei ti dice cosa ha letto.',
-    windowAlt: 'La finestra nuova di Money: trascini i file, e ognuno torna letto, archiviato, doppione o sconosciuto',
+    howLead: 'Trascini estratti, bollette e buste paga sulla finestra, o li lasci nella cartella dei dati: Money li legge e ti dice cosa ha letto. Nella panoramica una checklist ti mostra cosa manca ancora per coprire il mese scorso: l\'estratto della carta, la busta paga, la bolletta che doveva arrivare.',
     steps: [
       { t: 'Riconosciuto', d: 'Ogni documento viene riconosciuto dal testo, non dal nome: un estratto Nexi, un CSV della banca, una bolletta della luce, una busta paga.' },
       { t: 'Controllato', d: 'I movimenti devono fare il totale stampato e i saldi devono tornare. Se qualcosa non torna, il file resta fuori e ti viene detto perché.' },
@@ -115,9 +116,9 @@ const c = {
     ],
     formats: 'Legge già',
     privacyTitle: 'Niente esce dal tuo PC',
-    privacy: 'Gli estratti conto sono quanto di più privato ci sia. Money gira sul tuo PC, la pagina risponde solo al tuo PC, la telemetria di Streamlit è spenta, e non c\'è nessun account né accesso alla banca. L\'unica eccezione è facoltativa e la configuri tu: una copia dei PDF e un backup sul tuo Google Drive.',
+    privacy: 'Gli estratti conto sono quanto di più privato ci sia. Money gira sul tuo PC in una finestra tutta sua: niente server, nemmeno locale, nessuna porta aperta, nessun account né accesso alla banca. L\'unica eccezione è facoltativa e la configuri tu: una copia dei PDF e un backup sul tuo Google Drive.',
     firstTitle: 'Primo avvio',
-    first: 'Installa Python 3.12 o più recente, spuntando Add python.exe to PATH. Scarica il codice e scompattalo in una cartella che non sposti. Doppio clic su Money.bat: la prima volta installa quello che serve, qualche minuto, poi si apre il browser su Money. Metti i tuoi file in data\\nuovi o trascinali in Importa.',
+    first: 'Scarica Money.exe e fai doppio clic. L\'exe non è firmato: la prima volta Windows può lamentarsi, Ulteriori informazioni, poi Esegui comunque. I dati vanno in %LOCALAPPDATA%\\Money; con lo zip portable restano in una cartella data accanto all\'exe. Poi trascina i tuoi file sulla finestra.',
     coffeeTitle: ['Ti ha fatto ritrovare l\'abbonamento', 'di cui ti eri dimenticato?'],
     coffeeText: 'Money è gratis e resta gratis. Se ti ha fatto vedere dove vanno i soldi, un caffè su Ko-fi è il modo in cui nasce la prossima app.',
     coffeeBtn: 'Offrimi un caffè',
@@ -139,8 +140,9 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
           <span class="blur-word" style="--i:3">{c.tagline[0]}</span> <span class="blur-word serif text-ink" style="--i:4">{c.tagline[1]}</span>
         </p>
         <div class="blur-word mt-10 flex flex-wrap gap-3" style="--i:5">
-          <a href={REPO} target="_blank" rel="noopener" class="btn btn-primary"><img src="/logos/github.svg" alt="" width="16" height="16" class="size-4 invert" />{c.source}</a>
-          <a href={ZIP} class="btn btn-ghost"><Download />{c.download}</a>
+          <a href={EXE} class="btn btn-primary"><Download />{c.download}</a>
+          <a href={ZIP} class="btn btn-ghost"><Usb />{c.portable}</a>
+          <a href={REPO} target="_blank" rel="noopener" class="btn btn-ghost"><img src="/logos/github.svg" alt="" width="16" height="16" class="size-4" />{c.source}</a>
         </div>
         <p class="blur-word mt-5 text-sm text-faint" style="--i:6">{c.meta}</p>
       </div>
@@ -203,15 +205,12 @@ const frame = 'w-full rounded-3xl border border-line shadow-[0_40px_90px_-30px_r
 
   <!-- HOW IT WORKS -->
   <section class="wrap py-12">
-    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
-      <div>
+    <div class="max-w-3xl">
         <p class="kicker reveal">{c.howKicker}</p>
         <h2 class="h-section reveal mt-4" style="--d:80ms">{c.howTitle[0]} <span class="serif grad">{c.howTitle[1]}</span></h2>
         <p class="lead reveal mt-6" style="--d:120ms">{c.howLead}</p>
         <p class="kicker reveal mt-10 text-faint" style="--d:160ms">{c.formats}</p>
         <div class="reveal mt-4 flex flex-wrap gap-2" style="--d:200ms">{formats.map((f) => <span class="chip"><Upload class="size-3.5 text-accent" />{f}</span>)}</div>
-      </div>
-      <img src={img('window')} alt={c.windowAlt} width="1600" height="1716" loading="lazy" class={`reveal ${frame}`} />
     </div>
     <ol class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {c.steps.map((s, i) => {

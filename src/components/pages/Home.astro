@@ -25,7 +25,7 @@ const c = {
     workTitle: ['Things I made', 'because I needed them'],
     vigil: { title: 'Vigil', text: 'Temperatures, fans and power draw of your PC, from the tray. And the fans do what you say: Auto, Fixed, or a curve you drag.', cta: 'Discover Vigil' },
     sentinel: { title: 'Sentinel', text: 'Keeps your Windows PC awake. Lunch break, battery alerts, zero internet.', cta: 'Discover Sentinel' },
-    money: { title: 'Money', text: 'Bank statements, bills and payslips read on your own PC: every expense sorted, and charts that show where the money goes.', cta: 'Discover Money', dev: 'in development' },
+    money: { title: 'Money', text: 'Bank statements, bills and payslips read on your own PC: every expense sorted, and charts that show where the money goes.', cta: 'Discover Money' },
     drafta: { title: 'Drafta', text: 'Your fantasy football draft, live and in turns, from everyone\'s phone. A notification when it\'s your pick.', cta: 'Discover Drafta' },
     fantaufficio: { title: 'Fanta Ufficio', text: 'Photograph the legends of your office, the group votes, you collect the cards. Faces covered before sending.', cta: 'Discover Fanta Ufficio' },
     dungeon101: { title: 'Dungeon101', text: 'A turn-based roguelite in the browser. Twenty-seven floors, nine bosses, six heroes, permadeath, and a torch that never feels big enough.', cta: 'Discover Dungeon101', chip: 'Browser game' },
@@ -63,7 +63,7 @@ const c = {
     workTitle: ['Cose che ho fatto', 'perché mi servivano'],
     vigil: { title: 'Vigil', text: 'Temperature, ventole e consumi del tuo PC, dalla tray. E le ventole fanno quello che dici tu: Auto, Fisso, o una curva che trascini.', cta: 'Scopri Vigil' },
     sentinel: { title: 'Sentinel', text: 'Tiene sveglio il tuo PC Windows. Pausa pranzo, avvisi batteria, zero internet.', cta: 'Scopri Sentinel' },
-    money: { title: 'Money', text: 'Estratti conto, bollette e buste paga letti sul tuo PC: ogni spesa al suo posto, e grafici che ti fanno vedere dove vanno i soldi.', cta: 'Scopri Money', dev: 'in sviluppo' },
+    money: { title: 'Money', text: 'Estratti conto, bollette e buste paga letti sul tuo PC: ogni spesa al suo posto, e grafici che ti fanno vedere dove vanno i soldi.', cta: 'Scopri Money' },
     drafta: { title: 'Drafta', text: "L'asta del fantacalcio a turni e in diretta, dal telefono di tutti. Una notifica quando tocca a te.", cta: 'Scopri Drafta' },
     fantaufficio: { title: 'Fanta Ufficio', text: "Fotografa le leggende dell'ufficio, il gruppo vota, tu collezioni le carte. Volti coperti prima dell'invio.", cta: 'Scopri Fanta Ufficio' },
     dungeon101: { title: 'Dungeon101', text: 'Un roguelite a turni nel browser. Ventisette piani, nove boss, sei eroi, morte permanente, e una torcia che non sembra mai abbastanza grande.', cta: 'Scopri Dungeon101', chip: 'Gioco nel browser' },
@@ -203,7 +203,7 @@ const name = ['Davide', 'Mariotti'];
       <a href={L('/apps/money/')} class="spot reveal group flex flex-col p-8 md:col-span-2 md:flex-row md:items-center md:gap-10">
         <img src="/assets/icons/apps/money.svg" alt="" width="132" height="132" class="size-24 shrink-0 drop-shadow-[0_20px_40px_rgb(29_78_216/0.5)] transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105 md:size-32" />
         <div class="mt-6 md:mt-0">
-          <div class="flex flex-wrap gap-2"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">{c.money.dev}</span></div>
+          <div class="flex flex-wrap gap-2"><span class="chip">Python</span><span class="chip">WebView2</span><span class="chip">Windows</span></div>
           <h3 class="mt-4 text-3xl font-semibold tracking-tight">{c.money.title}</h3>
           <p class="mt-2 max-w-md text-muted">{c.money.text}</p>
           <p class="mt-5 inline-flex items-center gap-1.5 text-sm text-accent">{c.money.cta}<ArrowUpRight class="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></p>
