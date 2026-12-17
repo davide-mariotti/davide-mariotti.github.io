@@ -13,7 +13,7 @@ const img = (name: string) => `/assets/img/macro/${name}-${lang}.webp`;
 const c = {
   en: {
     description: 'Macro records and plays keyboard and mouse macros on Windows, with random timing inside the ranges you set. Folders, import and export, mouse side buttons as triggers. Free, no install, no internet.',
-    kicker: 'Windows app · v1.0.0',
+    kicker: 'Windows app · v1.1.0',
     tagline: ['Keyboard and mouse macros.', 'With human timing.'],
     download: 'Download (1.5 MB)',
     portable: 'Portable (zip)',
@@ -24,7 +24,7 @@ const c = {
     doesList: [
       'Plays sequences of keys, clicks, wheel notches, pointer moves and waits, as real input: games that read the keyboard directly get them too.',
       'Every wait and every key press has a minimum and a maximum. Each run picks a new time inside the range, so no two runs are alike.',
-      'Starts a macro with a key, a combination like Ctrl+Alt+F1, or a mouse button: right, wheel click, side buttons 4 and 5.',
+      'Starts a macro with a key, a combination like Ctrl+Alt+F1, or a mouse button: right, wheel click, side buttons 4 and 5. Only in one program, if you like: in the game it starts the macro, everywhere else it stays a normal key.',
       'Four ways to run: once, a set number of times, while you hold the trigger, on and off.',
       'Records what you do in any window and turns it into steps, with the real timing.',
       'Folders, drag and drop, search, import and export of a macro, a folder or everything as a JSON file.',
@@ -60,7 +60,7 @@ const c = {
     howTitle: ['Real keys,', 'not pretend ones.'],
     steps: [
       { t: 'It listens', d: 'Two Windows hooks watch keyboard and mouse on a thread of their own, so the pointer never lags, not even with the window busy.' },
-      { t: 'It recognises the trigger', d: 'Key and modifiers have to match exactly. If you want, the trigger is swallowed and the game never sees it.' },
+      { t: 'It recognises the trigger', d: 'Key and modifiers have to match exactly, and the right program has to be in front. If you want, the trigger is swallowed and the game never sees it. Switch window and the macro stops.' },
       { t: 'It plays', d: 'Each macro runs on its own thread with SendInput and scan codes, timed to the millisecond. Its own keys carry a stamp, so they never start a macro.' },
     ],
     extrasTitle: 'And the rest',
@@ -78,7 +78,7 @@ const c = {
   },
   it: {
     description: 'Macro registra e riproduce macro di tastiera e mouse su Windows, con tempi casuali negli intervalli che scegli tu. Cartelle, import ed export, tasti laterali del mouse come avvio. Gratis, senza installazione, senza internet.',
-    kicker: 'App per Windows · v1.0.0',
+    kicker: 'App per Windows · v1.1.0',
     tagline: ['Macro di tastiera e mouse.', 'Con tempi umani.'],
     download: 'Scarica (1,5 MB)',
     portable: 'Portable (zip)',
@@ -89,7 +89,7 @@ const c = {
     doesList: [
       'Riproduce sequenze di tasti, clic, scatti della rotella, spostamenti del puntatore e attese, come input vero: arrivano anche ai giochi che leggono la tastiera direttamente.',
       'Ogni attesa e ogni pressione ha un minimo e un massimo. A ogni giro sceglie un tempo nuovo dentro l\'intervallo, quindi due giri non sono mai uguali.',
-      'Fa partire una macro con un tasto, una combinazione tipo Ctrl+Alt+F1, o un tasto del mouse: destro, clic della rotella, laterali 4 e 5.',
+      'Fa partire una macro con un tasto, una combinazione tipo Ctrl+Alt+F1, o un tasto del mouse: destro, clic della rotella, laterali 4 e 5. Se vuoi, solo in un programma: nel gioco fa partire la macro, altrove resta un tasto normale.',
       'Quattro modi di girare: una volta, un numero di volte, finché tieni premuto, accendi e spegni.',
       'Registra quello che fai in qualsiasi finestra e lo trasforma in passi, con i tempi veri.',
       'Cartelle, trascinamento, ricerca, import ed export di una macro, di una cartella o di tutto in un file JSON.',
@@ -125,7 +125,7 @@ const c = {
     howTitle: ['Tasti veri,', 'non finti.'],
     steps: [
       { t: 'Ascolta', d: 'Due hook di Windows guardano tastiera e mouse su un thread tutto loro, così il puntatore non rallenta mai, nemmeno con la finestra impegnata.' },
-      { t: 'Riconosce il tasto di avvio', d: 'Tasto e modificatori devono combaciare. Se vuoi, il tasto viene bloccato e il gioco non lo vede.' },
+      { t: 'Riconosce il tasto di avvio', d: 'Tasto e modificatori devono combaciare, e in primo piano ci dev\'essere il programma giusto. Se vuoi, il tasto viene bloccato e il gioco non lo vede. Cambi finestra e la macro si ferma.' },
       { t: 'Esegue', d: 'Ogni macro gira su un thread suo con SendInput e scan code, al millisecondo. I suoi tasti hanno un timbro, quindi non fanno mai partire una macro.' },
     ],
     extrasTitle: 'E il resto',
